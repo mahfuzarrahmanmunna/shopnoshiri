@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+<t t-name="shopnoshiri_suite.Dashboard">
+  <div class="sn-dash" t-if="state.data">
+    <t t-set="d" t-value="state.data"/>
+    <div class="sn-top">
+      <div><div class="sn-l">Sales today</div><div class="sn-hero" t-esc="money(d.today)"/><div class="sn-sub"><t t-esc="d.today_orders"/> <t t-if="d.today_orders === 1">order</t><t t-else="">orders</t> so far</div></div>
+      <nav class="sn-actions">
+        <button class="btn btn-primary" t-on-click="() => this.open('point_of_sale.action_pos_config_kanban')">Open the counter</button>
+        <button class="btn btn-secondary" t-on-click="() => this.open('purchase.purchase_rfq')">New purchase</button>
+        <button class="btn btn-secondary" t-on-click="() => this.open('shopnoshiri_suite.action_finance')">Financial reports</button>
+        <a class="btn btn-secondary" href="/" target="_blank">View website</a>
+      </nav>
+    </div>
+    <ul class="sn-todo"><li t-foreach="todos" t-as="t" t-key="t.label"><button t-on-click="t.on" t-att-class="t.n ? 'has' : ''"><b t-esc="t.n"/><span t-esc="t.label"/></button></li></ul>
+    <div class="sn-filter" role="group" aria-label="Period"><button t-foreach="[7, 30, 90]" t-as="n" t-key="n" t-att-class="state.days === n ? 'on' : ''" t-att-aria-pressed="state.days === n ? 'true' : 'false'" t-on-click="() => this.load(n)">Last <t t-esc="n"/> days</button></div>
+    <div class="sn-kpis">
+      <div><div class="sn-l">Sales</div><b t-esc="money(d.sales)"/><span t-if="d.change !== null"><t t-esc="d.change > 0 ? '▲ ' : d.change &lt; 0 ? '▼ ' : ''"/><t t-esc="Math.abs(d.change)"/>% on the period before</span></div>
+      <div><div class="sn-l">Orders</div><b t-esc="d.orders"/><span><t t-esc="money(d.basket)"/> average</span></div>
+      <div><div class="sn-l">Cash and bank</div><b t-esc="money(d.cash)"/><span>now</span></div>
+      <div><div class="sn-l">Customers owe you</div><b t-esc="money(d.receivable)"/><span>now</span></div>
+      <div><div class="sn-l">You owe suppliers</div><b t-esc="money(d.payable)"/><span>now</span></div>
+    </div>
+    <div class="sn-cols">
+      <section>
+        <header><h3>Sales by day</h3><button class="btn btn-link btn-sm" t-on-click="() => this.state.table = !this.state.table"><t t-if="state.table">Show chart</t><t t-else="">Show table</t></button></header>
+        <ul class="sn-legend"><li t-foreach="channels" t-as="c" t-key="c.key"><i t-att-class="c.key"/><t t-esc="c.label"/></li></ul>
+        <div t-if="empty" class="sn-empty">No sales in this period yet. Orders from the website and the counter appear here as they come in.</div>
+        <div t-elif="!state.table" class="sn-chart">
+          <svg t-attf-viewBox="0 0 {{chart.W}} {{chart.H}}" role="img" aria-label="Sales by day and channel" t-on-mouseleave="() => this.state.hover = null">
+            <g t-foreach="chart.ticks" t-as="t" t-key="t.y"><line t-att-x1="chart.L" t-att-x2="chart.W" t-att-y1="t.y" t-att-y2="t.y" class="grid"/><text t-att-x="chart.L - 8" t-att-y="t.y + 4" text-anchor="end" t-esc="t.label"/></g>
+            <g t-foreach="chart.bars" t-as="b" t-key="b.i">
+              <rect t-foreach="b.segs" t-as="g" t-key="g.key" t-att-class="g.key" t-att-x="g.x" t-att-y="g.y" t-att-width="g.w" t-att-height="g.h" rx="2"/>
+              <text t-if="b.tick" t-att-x="b.cx" t-att-y="chart.H - 6" text-anchor="middle" t-esc="b.d.d"/>
+              <rect class="hit" t-att-x="b.hx" y="0" t-att-width="chart.step" t-att-height="chart.base" t-on-mouseenter="() => this.state.hover = b.i"/>
+            </g>
+          </svg>
+          <div t-if="tip" class="sn-tip" t-attf-style="left:{{tip.left}}%"><b t-esc="tip.d.d"/><div t-foreach="channels" t-as="c" t-key="c.key"><i t-att-class="c.key"/><t t-esc="c.label"/><span t-esc="money(tip.d[c.key])"/></div><div class="t">Total<span t-esc="money(tip.total)"/></div></div>
+        </div>
+        <table t-else="" class="table table-sm"><thead><tr><th>Day</th><th t-foreach="channels" t-as="c" t-key="c.key" class="text-end" t-esc="c.label"/></tr></thead><tbody><tr t-foreach="d.series" t-as="r" t-key="r.d"><td t-esc="r.d"/><td t-foreach="channels" t-as="c" t-key="c.key" class="text-end" t-esc="money(r[c.key])"/></tr></tbody></table>
+      </section>
+      <section>
+        <header><h3>Best sellers</h3></header>
+        <div t-if="!d.top.length" class="sn-empty">Your best sellers will be listed here.</div>
+        <ol class="sn-rank"><li t-foreach="d.top" t-as="p" t-key="p.id"><div><span t-esc="p.name"/><b t-esc="money(p.total)"/></div><i t-attf-style="width:{{p.total / maxTop * 100}}%"/></li></ol>
+      </section>
+    </div>
+  </div>
+</t>
+</templates>

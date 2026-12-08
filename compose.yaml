@@ -1,0 +1,39 @@
+name: shopnoshiribd
+
+services:
+  db:
+    image: postgres:15
+    container_name: shopnoshiribd-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopnoshiribd -d shopnoshiribd"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    image: odoo:17.0
+    container_name: shopnoshiribd-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8078:8069"
+    entrypoint: ["python3", "/opt/odoo17/odoo-bin"]
+    command: ["-c", "/etc/odoo/odoo.conf"]
+    volumes:
+      - ./odoo17:/opt/odoo17:ro
+      - ./custom-addons:/mnt/extra-addons
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo_data:/var/lib/odoo
+
+volumes:
+  postgres_data:
+  odoo_data:

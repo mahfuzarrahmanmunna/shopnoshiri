@@ -1,0 +1,22 @@
+<odoo>
+  <template id="finance_table">
+    <div class="sn-fin" style="max-width:1080px">
+      <h2 style="margin:0" t-out="rep['title']"/>
+      <p class="text-muted"><t t-out="r.company_id.name"/>, <t t-if="r.report_type in ('ar','ap')">open items today</t><t t-elif="rep['as_of']">as of <t t-out="r.date_to" t-options="{'widget':'date'}"/></t><t t-else=""><t t-out="r.date_from" t-options="{'widget':'date'}"/> to <t t-out="r.date_to" t-options="{'widget':'date'}"/></t>. Amounts in <t t-out="r.company_id.currency_id.name"/>.</p>
+      <table class="table table-sm" style="font-variant-numeric:tabular-nums">
+        <thead><tr><th/><th t-foreach="rep['cols']" t-as="c" class="text-end" t-out="c"/></tr></thead>
+        <tbody>
+          <tr t-foreach="rep['rows']" t-as="x" t-att-style="{'head':'font-weight:700','sub':'font-weight:600;border-top:1px solid #999','total':'font-weight:700;font-size:1.1em;background:#EEF3FC;border-top:2px solid #1B2170'}.get(x['k'],'')">
+            <td t-att-style="'padding-left:28px' if x['k']=='line' else ''" t-out="x['name']"/>
+            <td t-foreach="x['v']" t-as="v" class="text-end" style="white-space:nowrap"><t t-if="v != ''" t-out="'{:,.2f}'.format(v + 0.0)"/></td>
+          </tr>
+          <tr t-if="not rep['rows']"><td t-att-colspan="len(rep['cols'])+1" class="text-muted">Nothing was recorded in this period.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template id="finance_pdf">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="r"><t t-call="web.external_layout"><t t-set="company" t-value="r.company_id"/>
+      <div class="page"><t t-set="rep" t-value="r._build()"/><t t-call="shopnoshiri_suite.finance_table"/></div></t></t></t>
+  </template>
+</odoo>

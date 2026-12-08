@@ -1,0 +1,9 @@
+
+.env
+config/odoo.conf
+backups/
+logs/
+data/
+__pycache__/
+*.pyc
+custom-addons/*/frontend/node_modules/

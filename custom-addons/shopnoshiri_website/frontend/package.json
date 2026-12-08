@@ -1,0 +1,11 @@
+{
+  "name": "shopnoshiri-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf ../static/dist && esbuild src/site.js src/site.css --bundle --format=esm --splitting --minify --target=es2021 --outdir=../static/dist --external:/shopnoshiri_website/*",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": { "gsap": "^3.13.0", "lenis": "^1.3.0", "three": "^0.170.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

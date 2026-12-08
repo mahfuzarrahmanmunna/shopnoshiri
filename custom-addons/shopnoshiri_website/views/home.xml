@@ -1,0 +1,74 @@
+<odoo>
+<template id="home" name="Shopnoshiri home">
+  <t t-call="website.layout"><t t-set="pageName" t-value="'homepage'"/><t t-set="additional_title" t-value="'Home'"/>
+  <div id="wrap" class="sn-home">
+    <section class="sn-climb o_not_editable" t-attf-style="--n:#{len(stairs)}" aria-label="Featured products">
+      <div class="sn-stage">
+        <h1 class="sn-word sn-hero-word"><span class="visually-hidden" t-out="website.name"/><t t-foreach="website._sn_word()" t-as="g"><span aria-hidden="true" t-out="g"/></t></h1>
+        <div class="sn-poster" aria-hidden="true"/>
+        <canvas class="sn-canvas" aria-hidden="true"/>
+        <div class="sn-intro"><p t-out="website.sn_hero_text"/><div><a class="sn-btn" href="/shop">Shop everything</a><a class="sn-link" href="#inside">Skip the stairs</a></div></div>
+        <ol class="sn-stops">
+          <li t-foreach="stairs" t-as="p"><a t-att-href="p.website_url"><span class="sn-stop-img"><img t-att-src="website.image_url(p,'image_512')" alt="" loading="lazy" width="400" height="500"/></span><b t-out="p.name"/><span t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(price[p.id]))"/><em>See it</em></a></li>
+        </ol>
+        <p class="sn-hint" aria-hidden="true">Scroll to climb</p>
+        <i class="sn-flood" aria-hidden="true"/>
+      </div>
+      <script type="application/json" class="sn-data"><t t-out="stairs_json"/></script>
+    </section>
+
+    <section id="inside" class="sn-inside o_not_editable">
+      <h2 class="sn-h">Come in, look&#160;around</h2>
+      <div class="sn-flight" t-if="cats" t-attf-style="--c:#{len(cats)}">
+        <a t-foreach="cats" t-as="c" t-attf-href="/shop/category/#{slug(c[0])}" t-attf-style="--i:#{c_index}" t-attf-class="sn-step sn-step-#{c_index}">
+          <img t-att-src="website.image_url(c[1],'image_1024')" t-att-alt="''" loading="lazy" width="800" height="1000"/>
+          <span class="sn-step-t"><b t-out="c[0].name"/><sup t-out="c[2]"/></span></a>
+      </div>
+    </section>
+
+    <section class="sn-fresh o_not_editable" t-if="fresh">
+      <div class="sn-row"><h2 class="sn-h">New on the landing</h2><a class="sn-link" href="/shop">All products</a></div>
+      <ul class="sn-cards"><li t-foreach="fresh" t-as="p"><a t-att-href="p.website_url"><span class="sn-card-img"><img t-att-src="website.image_url(p,'image_1024')" t-att-alt="p.name" loading="lazy" width="800" height="1000"/></span><b t-out="p.name"/><span t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(price[p.id]))"/></a></li></ul>
+    </section>
+
+    <section class="sn-promise o_not_editable">
+      <h2 class="sn-h">To your door, any floor</h2>
+      <dl>
+        <div t-if="dhaka"><dt>Inside Dhaka</dt><dd t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(dhaka.sudo().fixed_price))"/></div>
+        <div t-if="outside"><dt>Everywhere else</dt><dd t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(outside.sudo().fixed_price))"/></div>
+        <div t-if="dhaka and dhaka.sudo().free_over"><dt>Free delivery from</dt><dd t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(dhaka.sudo().amount))"/></div>
+        <div t-if="website.sn_return_days"><dt>To change your mind</dt><dd><t t-out="website.sn_return_days"/> days</dd></div>
+      </dl>
+      <a class="sn-link" href="/delivery">How delivery works</a>
+    </section>
+    <div class="oe_structure" id="oe_structure_sn_home"/>
+  </div></t>
+</template>
+
+<template id="delivery" name="Delivery and returns">
+  <t t-call="website.layout"><t t-set="additional_title">Delivery and returns</t>
+  <div id="wrap" class="sn-plain"><div class="o_not_editable">
+    <h1 class="sn-h">Delivery and returns</h1>
+    <dl class="sn-list">
+      <div t-if="dhaka"><dt>Inside Dhaka</dt><dd><span t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(dhaka.sudo().fixed_price))"/> per order.</dd></div>
+      <div t-if="outside"><dt>Outside Dhaka</dt><dd><span t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(outside.sudo().fixed_price))"/> per order, by courier.</dd></div>
+      <div t-if="dhaka and dhaka.sudo().free_over"><dt>Free delivery</dt><dd>On orders from <span t-out="'%s%s' % (website.currency_id.symbol, '{:,.0f}'.format(dhaka.sudo().amount))"/>.</dd></div>
+      <div t-if="methods"><dt>Ways to pay</dt><dd t-out="', '.join(methods.mapped('name'))"/></div>
+      <div t-if="website.sn_return_days"><dt>Returns</dt><dd>You have <t t-out="website.sn_return_days"/> days from delivery to send something back, unused and in its packaging.</dd></div>
+      <div><dt>Questions</dt><dd><a href="/contactus">Write to us</a><t t-if="website.sn_hotline"> or call <a t-attf-href="tel:#{website.sn_hotline}" t-out="website.sn_hotline"/></t>.</dd></div>
+    </dl></div>
+    <div class="oe_structure" id="oe_structure_sn_delivery"/>
+  </div></t>
+</template>
+<template id="contactus" inherit_id="website.contactus" priority="90">
+  <xpath expr="//section[hasclass('s_title')]" position="replace"><div class="sn-contact"><h1 class="sn-h">Write to us</h1></div></xpath>
+  <xpath expr="//div[hasclass('col-lg-8')]/p" position="replace"><p>Ask about an order, a product or a custom piece. We reply to the email address you give us.</p></xpath>
+  <!-- messages become CRM leads: an email would be lost until a mail server is set up -->
+  <xpath expr="//form[@id='contactus_form']" position="attributes"><attribute name="data-model_name">crm.lead</attribute></xpath>
+  <xpath expr="//input[@name='name']" position="attributes"><attribute name="name">contact_name</attribute></xpath>
+  <xpath expr="//input[@name='subject']" position="attributes"><attribute name="name">name</attribute></xpath>
+  <xpath expr="//input[@name='company']" position="attributes"><attribute name="name">partner_name</attribute></xpath>
+  <xpath expr="//input[@name='email_to']" position="replace"/>
+  <xpath expr="//div[hasclass('col-lg-4')]" position="replace"><div class="col-lg-4 mt-4 mt-lg-0 o_not_editable"><ul class="sn-find-us"><li t-if="website.sn_hotline"><a t-attf-href="tel:#{website.sn_hotline}" t-out="website.sn_hotline"/></li><li t-if="website.sn_whatsapp"><a t-attf-href="https://wa.me/#{website.sn_whatsapp}">Chat on WhatsApp</a></li><li t-if="website.sn_address" t-out="website.sn_address"/><li t-if="website.sn_hours" t-out="website.sn_hours"/></ul></div></xpath>
+</template>
+</odoo>

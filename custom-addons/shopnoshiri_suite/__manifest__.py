@@ -1,0 +1,30 @@
+{
+    'name': 'Shopnoshiri Business Suite',
+    'version': '17.0.1.0.0',
+    'summary': 'Dashboard, financial reports, settings and Bangladesh setup for the shop, the till and the books',
+    'category': 'Sales',
+    'license': 'LGPL-3',
+    'author': 'Shopnoshiri',
+    'depends': [
+        'website_sale_stock', 'website_sale_wishlist', 'website_sale_comparison', 'website_sale_loyalty', 'website_sale_picking', 'website_crm',
+        'point_of_sale', 'pos_sale', 'pos_loyalty', 'pos_discount', 'pos_hr',
+        'sale_management', 'sale_stock', 'sale_margin', 'purchase_stock', 'purchase_requisition_stock', 'stock_landed_costs', 'stock_delivery',
+        'account_debit_note', 'payment_custom', 'l10n_bd', 'crm', 'hr_expense', 'hr_attendance', 'contacts',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/res.country.state.csv',
+        'data/records.xml',
+        'report/finance_templates.xml',
+        'views/finance_report_views.xml',
+        'views/settings_views.xml',
+        'views/menus.xml',
+    ],
+    'assets': {
+        'web._assets_primary_variables': [('prepend', 'shopnoshiri_suite/static/src/scss/brand.scss')],
+        'web.assets_backend': ['shopnoshiri_suite/static/src/dashboard/*'],
+        'point_of_sale._assets_pos': ['shopnoshiri_suite/static/src/scss/pos.scss'],
+    },
+    'post_init_hook': 'post_init',
+    'application': True,
+}

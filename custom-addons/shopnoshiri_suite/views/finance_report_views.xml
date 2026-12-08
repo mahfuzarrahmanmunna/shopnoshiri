@@ -1,0 +1,12 @@
+<odoo>
+  <record id="finance_form" model="ir.ui.view"><field name="model">shopnoshiri.finance.report</field><field name="arch" type="xml">
+    <form string="Financial reports" create="0" delete="0">
+      <header><button name="action_pdf" type="object" string="Print PDF" class="btn-primary"/><button name="action_xlsx" type="object" string="Download Excel"/></header>
+      <sheet>
+        <group col="4"><group><field name="report_type"/><field name="company_id" groups="base.group_multi_company"/></group>
+        <group><field name="date_from" invisible="report_type in ('bs','ar','ap')"/><field name="date_to" invisible="report_type in ('ar','ap')"/><field name="draft"/></group></group>
+        <field name="preview" nolabel="1" readonly="1"/>
+      </sheet>
+    </form></field></record>
+  <record id="action_finance" model="ir.actions.act_window"><field name="name">Financial reports</field><field name="res_model">shopnoshiri.finance.report</field><field name="view_mode">form</field><field name="target">current</field></record>
+</odoo>

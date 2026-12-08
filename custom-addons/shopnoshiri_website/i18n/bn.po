@@ -1,0 +1,370 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Delivery and returns"
+msgstr "ডেলিভারি ও রিটার্ন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "Inside Dhaka"
+msgstr "ঢাকার ভেতরে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "Per order:"
+msgstr "প্রতি অর্ডারে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "Outside Dhaka"
+msgstr "ঢাকার বাইরে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "By courier, per order:"
+msgstr "কুরিয়ারে, প্রতি অর্ডারে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Free delivery"
+msgstr "ফ্রি ডেলিভারি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "On orders from"
+msgstr "ন্যূনতম অর্ডার"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "Ways to pay"
+msgstr "পেমেন্ট"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Returns"
+msgstr "রিটার্ন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "days from delivery, unworn."
+msgstr "দিনের মধ্যে, অব্যবহৃত অবস্থায় ফেরত দিতে পারবেন।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "Questions?"
+msgstr "প্রশ্ন আছে?"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "or"
+msgstr "অথবা"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid "use the form"
+msgstr "ফর্মে লিখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.delivery
+msgid ", or call"
+msgstr ", অথবা কল করুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Sarees"
+msgstr "শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "All sarees"
+msgstr "সব শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Help"
+msgstr "সাহায্য"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Your orders"
+msgstr "অর্ডার দেখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Find us"
+msgstr "আমাদের পাবেন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.contactus
+msgid "Facebook page"
+msgstr "Facebook পেজ"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Skip to content"
+msgstr "মূল অংশে যান"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "<span class=\"sn-when-shut\">Menu</span><span class=\"sn-when-open\">Close</span>"
+msgstr "<span class=\"sn-when-shut\">মেনু</span><span class=\"sn-when-open\">বন্ধ</span>"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Sign in"
+msgstr "লগইন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "My account"
+msgstr "আমার অ্যাকাউন্ট"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Search"
+msgstr "খুঁজুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Saved"
+msgstr "পছন্দ"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Bag"
+msgstr "ব্যাগ"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Main"
+msgstr "মূল মেনু"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Search sarees"
+msgstr "শাড়ি খুঁজুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.header
+msgid "Try: red silk"
+msgstr "যেমন: লাল সিল্ক"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Rajshahi silk, muslin and cotton sarees"
+msgstr "রাজশাহী সিল্ক, মসলিন ও কটন শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Unfold them, one by one"
+msgstr "একটা একটা ভাঁজ খুলে দেখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "See all sarees"
+msgstr "সব শাড়ি দেখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Sarees of the moment"
+msgstr "এই সময়ের শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Cloth, craft and price"
+msgstr "কাপড়, কাজ আর দাম"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "pcs"
+msgstr "টি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "The anchal, up close"
+msgstr "আঁচলের কাজ, কাছ থেকে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Close-up pictures"
+msgstr "কাছ থেকে তোলা ছবি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Found one you like?"
+msgstr "পছন্দ হলো?"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Order right here. If you have a question, message our page."
+msgstr "এখানেই অর্ডার করুন। কোনো প্রশ্ন থাকলে আমাদের পেজে লিখুন।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Choose a saree"
+msgstr "শাড়ি বাছুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.contactus
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+msgid "Message us"
+msgstr "Messenger-এ লিখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Delivery inside Dhaka"
+msgstr "ঢাকার ভেতরে ডেলিভারি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Delivery outside Dhaka"
+msgstr "ঢাকার বাইরে ডেলিভারি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "from"
+msgstr "ন্যূনতম"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "days"
+msgstr "দিন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.contactus
+msgid "Write to us"
+msgstr "আমাদের লিখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.contactus
+msgid "Ask us about a saree, an order or delivery. We reply to the email address you give us."
+msgstr "শাড়ি, অর্ডার বা ডেলিভারি নিয়ে যা জানতে চান লিখুন। আপনার দেওয়া ইমেইলে উত্তর দেব।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+msgid "Add to bag"
+msgstr "ব্যাগে রাখুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+msgid "A question about this one?"
+msgstr "এই শাড়ি নিয়ে কিছু জানতে চান?"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+msgid ", code"
+msgstr ", কোড"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.product
+msgid "More from this collection"
+msgstr "একই কালেকশনের আরও"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "All"
+msgstr "সব"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "Type"
+msgstr "ধরন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "Collection"
+msgstr "কালেকশন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "Colour"
+msgstr "রং"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.products
+msgid "No sarees match this choice"
+msgstr "এই বাছাইয়ে কোনো শাড়ি নেই"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.sort
+msgid "<small class=\"d-none d-lg-inline text-muted\">Sort by</small>"
+msgstr "<small class=\"d-none d-lg-inline text-muted\">সাজান</small>"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.wish
+msgid "<i class=\"fa fa-heart-o me-2\" aria-hidden=\"true\"/>Save for later"
+msgstr "<i class=\"fa fa-heart-o me-2\" aria-hidden=\"true\"/>পছন্দের তালিকায় রাখুন"
+
+#. module: shopnoshiri_website
+#. odoo-python
+#: code:addons/shopnoshiri_website/models/models.py:0
+#, python-format
+msgid "Our pick"
+msgstr "বাছাই করা"
+
+#. module: shopnoshiri_website
+#. odoo-python
+#: code:addons/shopnoshiri_website/models/models.py:0
+#, python-format
+msgid "Newest first"
+msgstr "নতুন আগে"
+
+#. module: shopnoshiri_website
+#. odoo-python
+#: code:addons/shopnoshiri_website/models/models.py:0
+#, python-format
+msgid "By name"
+msgstr "নাম অনুযায়ী"
+
+#. module: shopnoshiri_website
+#. odoo-python
+#: code:addons/shopnoshiri_website/models/models.py:0
+#, python-format
+msgid "Lowest price first"
+msgstr "কম দাম আগে"
+
+#. module: shopnoshiri_website
+#. odoo-python
+#: code:addons/shopnoshiri_website/models/models.py:0
+#, python-format
+msgid "Highest price first"
+msgstr "বেশি দাম আগে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Previous saree"
+msgstr "আগের শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Next saree"
+msgstr "পরের শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Pause the movement"
+msgstr "নড়াচড়া থামান"

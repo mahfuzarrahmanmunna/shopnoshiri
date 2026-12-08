@@ -1,26 +1,24 @@
-import json
 import os
-import unicodedata
 
-from markupsafe import Markup
-from odoo import api, fields, models
+from odoo import _, fields, models
+from odoo.http import request
 from odoo.modules.module import get_module_path
+
+
+class PublicCategory(models.Model):
+    _inherit = 'product.public.category'
+
+    sn_note = fields.Char('One-line description', translate=True, help='Shown with the collection on the homepage and at the top of its page.')
 
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
-    sn_on_stairs = fields.Boolean('Show on the staircase', help='Place this product on the 3D staircase of the homepage (up to six).')
-    sn_model = fields.Binary('3D model (.glb)', attachment=True, help='Optional. Without one, the staircase shows the product picture.')
-    sn_has_model = fields.Boolean(compute='_compute_sn_has_model', store=True, compute_sudo=True)
-
-    @api.depends('sn_model')
-    def _compute_sn_has_model(self):
-        for p in self:
-            p.sn_has_model = bool(p.with_context(bin_size=True).sn_model)
-
-    def _sn_model_url(self):
-        return self.sn_has_model and '/web/content/product.template/%s/sn_model?unique=%s' % (self.id, int(self.write_date.timestamp()))
+    def _sn_siblings(self, limit=4):
+        """Other pieces of the same collection."""
+        self.ensure_one()
+        w = self.env['website'].get_current_website()
+        return w._sn_products([('public_categ_ids', 'in', self.public_categ_ids.ids), ('id', '!=', self.id)], limit=limit)
 
 
 class Website(models.Model):
@@ -31,28 +29,54 @@ class Website(models.Model):
         path = os.path.join(get_module_path('shopnoshiri_website'), 'static', 'dist', 'site.js')
         return int(os.path.getmtime(path)) if os.path.exists(path) else 0
 
+    def _get_product_sort_mapping(self):
+        names = {'website_sequence asc': _('Our pick'), 'create_date desc': _('Newest first'), 'name asc': _('By name'), 'list_price asc': _('Lowest price first'), 'list_price desc': _('Highest price first')}
+        return [(key, names.get(key, label)) for key, label in super()._get_product_sort_mapping()]
+
+    def _sn_products(self, domain=(), **kw):
+        return self.env['product.template'].with_context(bin_size=True).search(
+            self.sale_product_domain() + [('website_published', '=', True)] + list(domain), order='website_sequence, id', **kw)
+
+    def _sn_other_languages(self):
+        return self.sudo().language_ids.filtered(lambda l: l.code != self.env.lang)
+
+    def _sn_money(self, amount):
+        return '%s %s' % (self.currency_id.symbol, '{:,.0f}'.format(amount))
+
+    def _sn_price(self, product):
+        return self._sn_money(product._get_combination_info().get('price', 0))
+
+    def _sn_categories(self, parent=False):
+        """Child categories that have something to show."""
+        cats = self.env['product.public.category'].search([('parent_id', '=', parent and parent.id)] + self.website_domain())
+        return cats.filtered(lambda c: self._sn_products([('public_categ_ids', 'child_of', c.id)], limit=1))
+
+    def _sn_colours(self, category=None):
+        """Colour filter values in use, for the swatches above the shop."""
+        products = self._sn_products([('public_categ_ids', 'child_of', category.id)] if category else [])
+        lines = products.sudo().attribute_line_ids.filtered(lambda l: l.attribute_id.display_type == 'color')
+        return lines.value_ids.sorted(lambda v: (v.sequence, v.id))
+
     def _sn_home(self):
-        P = self.env['product.template'].with_context(bin_size=True)
-        dom = self.sale_product_domain() + [('website_published', '=', True)]
-        stairs = P.search(dom + [('sn_on_stairs', '=', True)], limit=6, order='website_sequence') or P.search(dom, limit=6, order='website_sequence')
-        fresh = P.search(dom + [('id', 'not in', stairs.ids)], limit=8, order='website_sequence desc') or stairs
-        price = {p.id: p._get_combination_info().get('price', 0) for p in stairs | fresh}
-        cats = []
-        for c in self.env['product.public.category'].search([('parent_id', '=', False)] + self.website_domain(), limit=5):
-            items = P.search(dom + [('public_categ_ids', 'child_of', c.id)], order='website_sequence')
-            if items:
-                cats.append((c, items[:1], len(items)))
-        data = [{'id': p.id, 'model': p._sn_model_url(), 'img': self.image_url(p, 'image_512'), 'url': p.website_url} for p in stairs]
-        return {'stairs': stairs, 'stairs_json': Markup(json.dumps(data).replace('<', '\\u003c')), 'fresh': fresh, 'price': price, 'cats': cats,
+        collections, picks, details = [], [], []
+        for fabric in self._sn_categories():
+            for c in self._sn_categories(fabric) or fabric:
+                items = self._sn_products([('public_categ_ids', 'child_of', c.id)])
+                collections.append({'cat': c, 'lead': items[0], 'count': len(items), 'price': min(p._get_combination_info().get('price', 0) for p in items)})
+                picks += items[1:2]
+                details += items[2:3]
+        collections.sort(key=lambda x: -x['price'])
+        return {'collections': collections, 'picks': picks[:8], 'details': [p for p in details if p.product_template_image_ids],
                 'dhaka': self._sn_carrier('dhaka'), 'outside': self._sn_carrier('outside')}
 
-    def _sn_word(self):
-        """Split the Bangla wordmark into visible letters, so each can stand on its own step."""
-        out, word = [], self.sn_name_bn or self.name or ''
-        for ch in word:
-            join = out and (unicodedata.category(ch) in ('Mn', 'Mc') or ch in '‍‌়' or out[-1].endswith('্'))
-            if join:
-                out[-1] += ch
-            else:
-                out.append(ch)
-        return out
+
+class IrHttp(models.AbstractModel):
+    _inherit = 'ir.http'
+
+    @classmethod
+    def _match(cls, path):
+        # A first visit opens in the shop's default language whatever the browser's; after that the visitor's choice is remembered.
+        if request.session.uid is None and not request.httprequest.cookies.get('frontend_lang'):
+            website = request.env['website'].sudo().get_current_website()
+            request.update_context(lang=website.default_lang_id.code)
+        return super()._match(path)

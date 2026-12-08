@@ -1,0 +1,749 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address_on_payment
+msgid "&amp; Shipping"
+msgstr "ও ডেলিভারি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "&amp;nbsp;(<i>Your shipping address will be requested later)</i>"
+msgstr "&amp;nbsp;(<i>ডেলিভারির ঠিকানা পরে চাওয়া হবে)</i>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "&amp;nbsp;item(s)&amp;nbsp;-&amp;nbsp;"
+msgstr "&amp;nbsp;টি&amp;nbsp;-&amp;nbsp;"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "'. Showing results for '"
+msgstr "'। দেখানো হচ্ছে '"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "<b class=\"w-100\">Order summary</b>"
+msgstr "<b class=\"w-100\">অর্ডারের সারাংশ</b>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
+#: model_terms:ir.ui.view,arch_db:website_sale.products_categories_list
+msgid "<b>Categories</b>"
+msgstr "<b>ধরন</b>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_confirmation_status
+msgid "<b>Communication: </b>"
+msgstr "<b>অর্ডার নম্বর: </b>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address_on_payment
+msgid "<b>Shipping: </b>"
+msgstr "<b>ডেলিভারি: </b>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
+msgid "<b>Sort By</b>"
+msgstr "<b>সাজান</b>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address_kanban
+#: model_terms:ir.ui.view,arch_db:website_sale.address_on_payment
+msgid "<i class=\"fa fa-pencil me-1\"/>Edit"
+msgstr "<i class=\"fa fa-pencil me-1\"/>বদলান"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.row_addresses
+msgid "<i class=\"fa fa-plus me-md-2\"/><span class=\"d-none d-md-inline\">Add address</span>"
+msgstr "<i class=\"fa fa-plus me-md-2\"/><span class=\"d-none d-md-inline\">ঠিকানা যোগ করুন</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<i class=\"fa fa-print me-2\"/>Print"
+msgstr "<i class=\"fa fa-print me-2\"/>প্রিন্ট"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.sale_order_re_order_btn
+msgid "<i class=\"fa fa-rotate-right me-1\"/>\n                    Order Again"
+msgstr "<i class=\"fa fa-rotate-right me-1\"/> আবার অর্ডার করুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "<i class=\"fw-light fa fa-angle-left me-2\"/>Discard"
+msgstr "<i class=\"fw-light fa fa-angle-left me-2\"/>বাদ দিন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "<option value=\"\">Country...</option>"
+msgstr "<option value=\"\">দেশ বাছুন</option>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "<option value=\"\">State / Province...</option>"
+msgstr "<option value=\"\">জেলা বাছুন</option>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.suggested_products_list
+msgid "<span class=\"d-md-none fa fa-shopping-cart\"/>\n                            <span class=\"d-none d-md-inline\">Add to cart</span>"
+msgstr "<span class=\"d-md-none fa fa-shopping-cart\"/> <span class=\"d-none d-md-inline\">ব্যাগে রাখুন</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_delivery_methods
+msgid "<span class=\"o_wsale_delivery_badge_price float-end fw-bold\" name=\"price\">Select to compute delivery rate</span>"
+msgstr "<span class=\"o_wsale_delivery_badge_price float-end fw-bold\" name=\"price\">খরচ জানতে বাছুন</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+#: model_terms:ir.ui.view,arch_db:website_sale.extra_info
+#: model_terms:ir.ui.view,arch_db:website_sale.navigation_buttons
+msgid "<span class=\"px-3\">or</span>"
+msgstr "<span class=\"px-3\">অথবা</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "<span class=\"visually-hidden\">filters active</span>"
+msgstr "<span class=\"visually-hidden\">ফিল্টার চালু</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<span>Order</span>"
+msgstr "<span>অর্ডার</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_confirmation_status
+msgid "<span>Unfortunately your order can not be confirmed as the amount of your payment does not match the amount of your cart.\n                        Please contact the responsible of the shop for more information.</span>"
+msgstr "<span>পেমেন্টের টাকা ব্যাগের টাকার সঙ্গে মেলেনি, তাই অর্ডার নিশ্চিত হয়নি। আমাদের সঙ্গে যোগাযোগ করুন।</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment
+msgid "<strong>No suitable payment option could be found.</strong><br/>"
+msgstr "<strong>পেমেন্টের কোনো উপায় পাওয়া যায়নি।</strong><br/>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<strong>Total:</strong>"
+msgstr "<strong>মোট:</strong>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.total
+msgid "<strong>Total</strong>"
+msgstr "<strong>মোট</strong>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "<strong>Warning!</strong>"
+msgstr "<strong>সতর্কতা!</strong>"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Add To Cart"
+msgstr "ব্যাগে রাখুন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.product_quantity
+msgid "Add one"
+msgstr "একটি বাড়ান"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout
+msgid "Address"
+msgstr "ঠিকানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Apartment, suite, etc."
+msgstr "ফ্ল্যাট, এলাকা ইত্যাদি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.coupon_form
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+#: code:addons/website_sale/models/website.py:0
+msgid "Back to cart"
+msgstr "ব্যাগে ফিরুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Be aware!"
+msgstr "খেয়াল করুন!"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address_on_payment
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout
+msgid "Billing"
+msgstr "বিল"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Billing address"
+msgstr "বিলের ঠিকানা"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Checkout"
+msgstr "অর্ডার করুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_delivery
+msgid "Choose a delivery method"
+msgstr "ডেলিভারি পদ্ধতি বাছুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "City"
+msgstr "শহর / থানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
+msgid "Clear Filters"
+msgstr "ফিল্টার মুছুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "Click here"
+msgstr "এখানে ক্লিক করুন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/notification/cart_notification/cart_notification.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
+msgid "Close"
+msgstr "বন্ধ"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_form_editor.js:0
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Company Name"
+msgstr "প্রতিষ্ঠানের নাম"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Confirm"
+msgstr "নিশ্চিত করুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.navigation_buttons
+msgid "Confirm Order"
+msgstr "অর্ডার নিশ্চিত করুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment
+msgid "Confirm order"
+msgstr "অর্ডার নিশ্চিত করুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product
+msgid "Contact Us"
+msgstr "যোগাযোগ করুন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Continue checkout"
+msgstr "এগিয়ে যান"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Continue shopping"
+msgstr "আরও শাড়ি দেখুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Country"
+msgstr "দেশ"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_delivery
+msgid "Delivery"
+msgstr "ডেলিভারি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_delivery
+msgid "Delivery will be updated after choosing a new delivery method"
+msgstr "ডেলিভারি পদ্ধতি বাছলে খরচ দেখাবে"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Discard"
+msgstr "বাদ দিন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.coupon_form
+msgid "Discount code..."
+msgstr "ডিসকাউন্ট কোড"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_reorder.js:0
+msgid "Do you wish to clear your cart before adding products to it?"
+msgstr "নতুন শাড়ি রাখার আগে ব্যাগ খালি করবেন?"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_confirmation_status
+#: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
+msgid "Edit"
+msgstr "বদলান"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address_kanban
+msgid "Edit this address"
+msgstr "এই ঠিকানা বদলান"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Email"
+msgstr "ইমেইল"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Extra Info"
+msgstr "আরও তথ্য"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Fill in your address"
+msgstr "আপনার ঠিকানা লিখুন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_delivery.js:0
+msgid "Free"
+msgstr "ফ্রি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Full name"
+msgstr "পুরো নাম"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment
+msgid "If you believe that it is an error, please contact the website administrator."
+msgstr "ভুল মনে হলে আমাদের জানান।"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "Invalid Email! Please enter a valid email address."
+msgstr "ইমেইলটি ঠিক নয়। আবার দেখে লিখুন।"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_utils.js:0
+msgid "Item(s) added to your cart"
+msgstr "ব্যাগে রাখা হয়েছে"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_ribbon_view_tree
+msgid "Name"
+msgstr "নাম"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "No"
+msgstr "না"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "No results"
+msgstr "কিছু পাওয়া যায়নি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "No results for \""
+msgstr "খুঁজে পাওয়া যায়নি \""
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "No results found for '"
+msgstr "পাওয়া যায়নি '"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "No shipping method is available for your current order and shipping address. Please contact us for more information."
+msgstr "এই ঠিকানায় ডেলিভারির ব্যবস্থা নেই। আমাদের সঙ্গে যোগাযোগ করুন।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.sale_report_view_search_website
+#: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce
+#: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce_abondand
+#: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce_unpaid
+msgid "Order Date"
+msgstr "অর্ডারের তারিখ"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "Order overview"
+msgstr "আপনার ব্যাগ"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "Pay now"
+msgstr "অর্ডার দিন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Payment Information"
+msgstr "পেমেন্টের তথ্য"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Phone"
+msgstr "ফোন নম্বর"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "Please proceed your current cart."
+msgstr "এখনকার ব্যাগ দিয়ে এগিয়ে যান।"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.product_searchbar_input_snippet_options
+msgid "Price"
+msgstr "দাম"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Print"
+msgstr "প্রিন্ট"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+#: model_terms:ir.ui.view,arch_db:website_sale.s_add_to_cart_options
+#: model_terms:ir.ui.view,arch_db:website_sale.sale_report_view_search_website
+#: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_search
+msgid "Product"
+msgstr "পণ্য"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_searchbar_input_snippet_options
+#: model_terms:ir.ui.view,arch_db:website_sale.products_breadcrumb
+#: model_terms:ir.ui.view,arch_db:website_sale.snippets
+#: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_search
+#: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_view_form
+#: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_view_tree
+msgid "Products"
+msgstr "পণ্য"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Quantity"
+msgstr "সংখ্যা"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Re-Order"
+msgstr "আবার অর্ডার"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.snippets_options_web_editor
+msgid "Remove"
+msgstr "বাদ দিন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+msgid "Remove from cart"
+msgstr "ব্যাগ থেকে বাদ দিন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.product_quantity
+msgid "Remove one"
+msgstr "একটি কমান"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Return to shipping"
+msgstr "ঠিকানায় ফিরুন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Review Order"
+msgstr "ব্যাগ"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Save address"
+msgstr "ঠিকানা রাখুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Ship to the same address"
+msgstr "এই ঠিকানাতেই ডেলিভারি দিন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout
+#: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
+msgid "Shipping"
+msgstr "ঠিকানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Shipping address"
+msgstr "ডেলিভারির ঠিকানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "Shop"
+msgstr "শাড়ি"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout
+msgid "Shop - Checkout"
+msgstr "ঠিকানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Shop - Confirmed"
+msgstr "অর্ডার হয়েছে"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment
+msgid "Shop - Select Payment Method"
+msgstr "পেমেন্ট"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/models/website.py:0
+msgid "Sign In"
+msgstr "লগইন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Sign Up"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Sign in"
+msgstr "লগইন করুন"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "Some required fields are empty."
+msgstr "কিছু দরকারি ঘর খালি আছে।"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "Sorry, we are unable to ship your order"
+msgstr "দুঃখিত, এই ঠিকানায় পাঠানো যাচ্ছে না"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "State / Province"
+msgstr "জেলা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.sale_report_view_search_website
+msgid "Status"
+msgstr "অবস্থা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Street and Number"
+msgstr "বাসা ও রাস্তা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.total
+msgid "Subtotal"
+msgstr "সাবটোটাল"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.suggested_products_list
+msgid "Suggested accessories"
+msgstr "সঙ্গে নিতে পারেন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.total
+msgid "Taxes"
+msgstr "কর"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Thank you for your order."
+msgstr "অর্ডারের জন্য ধন্যবাদ।"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "The cart has already been paid. Please refresh the page."
+msgstr "এই ব্যাগের পেমেন্ট হয়ে গেছে। পেজটি রিফ্রেশ করুন।"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "The cart has been updated. Please refresh the page."
+msgstr "ব্যাগ বদলে গেছে। পেজটি রিফ্রেশ করুন।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product
+msgid "This combination does not exist."
+msgstr "এটি পাওয়া যাচ্ছে না।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "This is your current cart."
+msgstr "এটি আপনার এখনকার ব্যাগ।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product
+msgid "This product has no valid combination."
+msgstr "এটি এখন পাওয়া যাচ্ছে না।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product
+msgid "This product is no longer available."
+msgstr "এটি আর পাওয়া যাচ্ছে না।"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_reorder.js:0
+msgid "This product is not available for purchase."
+msgstr "এটি এখন কেনা যাচ্ছে না।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.coupon_form
+msgid "This promo code is not available."
+msgstr "এই কোডটি ব্যবহার করা যাবে না।"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Total"
+msgstr "মোট"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/notification/add_to_cart_notification/add_to_cart_notification.xml:0
+msgid "View cart"
+msgstr "ব্যাগ দেখুন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_utils.js:0
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "Warning"
+msgstr "সতর্কতা"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "You are editing your <b>billing and shipping</b> addresses at the same time!<br/>\n                                            If you want to modify your shipping address, create a"
+msgstr "আপনি <b>বিল ও ডেলিভারি</b> দুটি ঠিকানাই একসঙ্গে বদলাচ্ছেন।<br/> শুধু ডেলিভারির ঠিকানা বদলাতে চাইলে তৈরি করুন"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_form_editor.js:0
+msgid "Your Email"
+msgstr "আপনার ইমেইল"
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/js/website_sale_form_editor.js:0
+msgid "Your Name"
+msgstr "আপনার নাম"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "Your cart is empty!"
+msgstr "আপনার ব্যাগ খালি!"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.payment_confirmation_status
+msgid "Your payment has been authorized."
+msgstr "আপনার পেমেন্ট অনুমোদিত হয়েছে।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "Your previous cart has already been completed."
+msgstr "আপনার আগের ব্যাগের অর্ডার হয়ে গেছে।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "Zip Code"
+msgstr "পোস্ট কোড"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "if you want to merge your previous cart into current cart."
+msgstr "আগের ব্যাগ এখনকার ব্যাগের সঙ্গে মেলাতে।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart
+msgid "if you want to restore your previous cart. Your current cart will be replaced with your previous cart."
+msgstr "আগের ব্যাগ ফিরে পেতে। এখনকার ব্যাগ মুছে যাবে।"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "in category \""
+msgstr "এই ধরনে \""
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "new address"
+msgstr "নতুন ঠিকানা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.address
+msgid "or"
+msgstr "অথবা"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
+msgid "remove"
+msgstr "বাদ দিন"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "to follow your order."
+msgstr "অর্ডারের খবর জানতে।"

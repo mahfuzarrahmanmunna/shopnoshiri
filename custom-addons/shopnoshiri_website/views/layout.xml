@@ -2,15 +2,10 @@
 <template id="layout" inherit_id="website.layout" priority="90" name="Shopnoshiri layout">
   <xpath expr="//head" position="inside">
     <t t-set="sn_v" t-value="website._sn_version()"/>
-    <meta name="theme-color" content="#1B2170"/>
-    <link rel="preload" href="/shopnoshiri_website/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+    <meta name="theme-color" content="#B82339"/>
+    <link rel="preload" href="/shopnoshiri_website/static/fonts/tiro-bangla.woff2" as="font" type="font/woff2" crossorigin=""/>
     <link rel="stylesheet" t-attf-href="/shopnoshiri_website/static/dist/site.css?v={{sn_v}}"/>
-    <script t-att-data-s="'1' if website.sn_smooth else '0'" t-att-data-d="'1' if website.sn_3d else '0'" t-att-data-w="'1' if website.sn_wipe else '0'">
-      (function(){var h=document.documentElement,c=document.currentScript.dataset;h.classList.add('sn');
-      if(window.self===window.top)h.classList.add('sn-free');
-      if(c.s==='1')h.classList.add('sn-smooth');if(c.d==='1')h.classList.add('sn-3d');if(c.w==='1')h.classList.add('sn-wipe');
-      try{if(sessionStorage.snWipe){sessionStorage.removeItem('snWipe');h.classList.add('sn-arrive')}}catch(e){}})();
-    </script>
+    <script>document.documentElement.classList.add('sn');if(window.self===window.top)document.documentElement.classList.add('sn-free');</script>
     <script type="module" t-attf-src="/shopnoshiri_website/static/dist/site.js?v={{sn_v}}"/>
   </xpath>
   <xpath expr="//header" position="attributes"><attribute name="t-attf-class" add="o_no_autohide_menu" separator=" "/></xpath>
@@ -23,40 +18,43 @@
     <a class="sn-skip" href="#wrap">Skip to content</a>
     <p t-if="website.sn_announcement" class="sn-note" t-out="website.sn_announcement"/>
     <nav class="sn-bar" aria-label="Main">
-      <a class="sn-brand" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M8 56V44h12V32h12V20h12V8h12v48z" fill="currentColor"/></svg><span t-out="website.name"/></a>
+      <button type="button" class="sn-burger" aria-expanded="false" aria-controls="top_menu"><span class="sn-when-shut">Menu</span><span class="sn-when-open">Close</span></button>
+      <a class="sn-brand" href="/"><img src="/shopnoshiri_website/static/img/brand-red.svg" t-att-alt="website.name" width="196" height="48"/></a>
       <ul class="sn-menu" id="top_menu">
         <li t-foreach="website.menu_id.child_id" t-as="m" t-if="m.is_visible"><a t-att-href="m._clean_url()" t-att-aria-current="'page' if m._is_active() else None" t-out="m.name"/></li>
         <li class="sn-only-m"><a t-att-href="'/web/login' if website.is_public_user() else '/my'"><t t-if="website.is_public_user()">Sign in</t><t t-else="">My account</t></a></li>
       </ul>
       <ul class="sn-tools">
-        <li><button type="button" class="sn-find" aria-expanded="false" aria-controls="sn-search">Search</button></li>
+        <t t-nocache="The link depends on the page being viewed."><li t-foreach="website._sn_other_languages()" t-as="l"><a class="sn-lang js_change_lang" t-att-href="url_for(('/' if request.httprequest.path == '/welcome' else request.httprequest.path) + '?' + keep_query(), lang_code=l.code)" t-att-data-url_code="l.url_code" t-att-lang="l.iso_code" t-att-hreflang="l.iso_code" t-out="l.name.split('/')[-1].split('(')[0].strip()"/></li></t>
+        <li><button type="button" class="sn-find" aria-expanded="false" aria-controls="sn-search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></li>
         <li class="sn-only-d"><a t-att-href="'/web/login' if website.is_public_user() else '/my'"><t t-if="website.is_public_user()">Sign in</t><t t-else="">Account</t></a></li>
         <t t-set="wishes" t-value="len(request.env['product.wishlist'].current())"/>
         <li t-attf-class="o_wsale_my_wish o_wsale_my_wish_hide_empty #{'' if wishes else 'd-none'}"><a href="/shop/wishlist">Saved <sup class="my_wish_quantity" t-out="wishes"/></a></li>
         <t t-set="q" t-value="request.session.get('website_sale_cart_quantity', website.sale_get_order().cart_quantity or 0)"/>
-        <li class="o_wsale_my_cart"><a class="sn-cart" href="/shop/cart">Cart <sup t-attf-class="my_cart_quantity #{'' if q else 'd-none'}" t-out="q" t-att-data-order-id="request.session.get('sale_order_id', '')"/></a></li>
-        <li class="sn-only-m"><button type="button" class="sn-burger" aria-expanded="false" aria-controls="top_menu">Menu</button></li>
+        <li class="o_wsale_my_cart"><a class="sn-cart" href="/shop/cart" aria-label="Bag" title="Bag"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><sup t-attf-class="my_cart_quantity #{'' if q else 'd-none'}" t-out="q" t-att-data-order-id="request.session.get('sale_order_id', '')"/></a></li>
       </ul>
     </nav>
-    <form id="sn-search" class="sn-search" action="/shop" role="search" hidden="hidden"><label for="sn-q" class="visually-hidden">Search products</label><input id="sn-q" type="search" name="search" placeholder="What are you looking for?" autocomplete="off"/><button class="sn-btn">Search</button></form>
+    <form id="sn-search" class="sn-search" action="/shop" role="search" hidden="hidden"><label for="sn-q" class="visually-hidden">Search sarees</label><input id="sn-q" type="search" name="search" placeholder="Try: red silk" autocomplete="off"/><button class="sn-btn">Search</button></form>
   </div>
 </template>
 
 <template id="footer">
   <div id="footer" class="sn-foot o_not_editable" t-if="not no_footer" contenteditable="false">
     <div class="sn-foot-grid">
-      <div class="sn-foot-a"><p class="sn-foot-lead">Come up and see us.</p><a class="sn-btn sn-btn-m" href="/contactus">Write to us</a></div>
-      <div><h2>Shop</h2><ul><li><a href="/shop">All products</a></li><li t-foreach="request.env['product.public.category'].sudo().search([('parent_id','=',False)] + website.website_domain(), limit=5)" t-as="c"><a t-attf-href="/shop/category/#{slug(c)}" t-out="c.name"/></li></ul></div>
-      <div><h2>Help</h2><ul><li><a href="/delivery">Delivery and returns</a></li><li><a href="/my/orders">Track an order</a></li><li><a href="/contactus">Contact</a></li></ul></div>
+      <img class="sn-foot-logo" src="/shopnoshiri_website/static/img/logo-white.svg" t-attf-alt="#{website.name}. We trust in humanity" width="240" height="178" loading="lazy"/>
+      <div><h2>Sarees</h2><ul><li><a href="/shop">All sarees</a></li><li t-foreach="website._sn_categories()" t-as="c"><a t-attf-href="/shop/category/#{slug(c)}" t-out="c.name"/></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="/delivery">Delivery and returns</a></li><li><a href="/my/orders">Your orders</a></li><li><a href="/contactus">Contact</a></li></ul></div>
       <div t-if="website.sn_hotline or website.sn_address or website.sn_hours or website.social_facebook or website.social_instagram"><h2>Find us</h2><ul>
+        <li t-if="website.social_facebook"><a t-att-href="website.social_facebook" target="_blank" rel="noopener">Facebook page</a></li><li t-if="website._sn_messenger()"><a t-att-href="website._sn_messenger()" target="_blank" rel="noopener">Messenger</a></li>
+        <li t-if="website.social_instagram"><a t-att-href="website.social_instagram" target="_blank" rel="noopener">Instagram</a></li>
         <li t-if="website.sn_hotline"><a t-attf-href="tel:#{website.sn_hotline}" t-out="website.sn_hotline"/></li>
-        <li t-if="website.sn_address" t-out="website.sn_address"/><li t-if="website.sn_hours" t-out="website.sn_hours"/>
-        <li t-if="website.social_facebook"><a t-att-href="website.social_facebook">Facebook</a></li><li t-if="website.social_instagram"><a t-att-href="website.social_instagram">Instagram</a></li></ul></div>
+        <li t-if="website.sn_address" t-out="website.sn_address"/><li t-if="website.sn_hours" t-out="website.sn_hours"/></ul></div>
     </div>
-    <p class="sn-word sn-foot-word" aria-hidden="true"><t t-call="shopnoshiri_website.word"/></p>
     <p class="sn-legal">© <t t-out="datetime.datetime.now().year"/> <t t-out="res_company.name"/></p>
-    <a t-if="website.sn_whatsapp" class="sn-wa" t-attf-href="https://wa.me/#{website.sn_whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>
+    <a t-if="website.sn_whatsapp" class="sn-wa" t-attf-href="https://wa.me/#{website.sn_whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </template>
-<template id="word"><span t-foreach="website._sn_word()" t-as="g" t-out="g"/></template>
+
+<!-- one product; expects p -->
+<template id="card"><a class="sn-card" t-att-href="p.website_url"><span class="sn-card-img"><img t-att-src="website.image_url(p,'image_1024')" t-att-alt="p.name" loading="lazy" width="576" height="1024"/></span><b t-out="p.name"/><span class="sn-price" t-out="website._sn_price(p)"/></a></template>
 </odoo>

@@ -1,4 +1,4 @@
-from odoo import api, models
+from odoo import api, fields, models
 
 
 class Country(models.Model):
@@ -13,3 +13,9 @@ class Country(models.Model):
     def get_website_sale_states(self, mode='billing'):
         states = super().get_website_sale_states(mode=mode)
         return states & self._sn_districts() if self.code == 'BD' else states
+
+
+class State(models.Model):
+    _inherit = 'res.country.state'
+
+    name = fields.Char(translate=True)  # districts are shown in Bangla and English

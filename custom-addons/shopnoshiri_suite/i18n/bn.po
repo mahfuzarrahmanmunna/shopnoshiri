@@ -1,0 +1,324 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_01
+msgid "Bandarban"
+msgstr "বান্দরবান"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_02
+msgid "Barguna"
+msgstr "বরগুনা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_03
+msgid "Bogura"
+msgstr "বগুড়া"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_04
+msgid "Brahmanbaria"
+msgstr "ব্রাহ্মণবাড়িয়া"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_05
+msgid "Bagerhat"
+msgstr "বাগেরহাট"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_06
+msgid "Barishal"
+msgstr "বরিশাল"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_07
+msgid "Bhola"
+msgstr "ভোলা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_08
+msgid "Cumilla"
+msgstr "কুমিল্লা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_09
+msgid "Chandpur"
+msgstr "চাঁদপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_10
+msgid "Chattogram"
+msgstr "চট্টগ্রাম"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_11
+msgid "Cox's Bazar"
+msgstr "কক্সবাজার"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_12
+msgid "Chuadanga"
+msgstr "চুয়াডাঙ্গা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_13
+msgid "Dhaka"
+msgstr "ঢাকা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_14
+msgid "Dinajpur"
+msgstr "দিনাজপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_15
+msgid "Faridpur"
+msgstr "ফরিদপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_16
+msgid "Feni"
+msgstr "ফেনী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_17
+msgid "Gopalganj"
+msgstr "গোপালগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_18
+msgid "Gazipur"
+msgstr "গাজীপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_19
+msgid "Gaibandha"
+msgstr "গাইবান্ধা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_20
+msgid "Habiganj"
+msgstr "হবিগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_21
+msgid "Jamalpur"
+msgstr "জামালপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_22
+msgid "Jashore"
+msgstr "যশোর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_23
+msgid "Jhenaidah"
+msgstr "ঝিনাইদহ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_24
+msgid "Joypurhat"
+msgstr "জয়পুরহাট"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_25
+msgid "Jhalokathi"
+msgstr "ঝালকাঠি"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_26
+msgid "Kishoreganj"
+msgstr "কিশোরগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_27
+msgid "Khulna"
+msgstr "খুলনা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_28
+msgid "Kurigram"
+msgstr "কুড়িগ্রাম"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_29
+msgid "Khagrachhari"
+msgstr "খাগড়াছড়ি"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_30
+msgid "Kushtia"
+msgstr "কুষ্টিয়া"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_31
+msgid "Lakshmipur"
+msgstr "লক্ষ্মীপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_32
+msgid "Lalmonirhat"
+msgstr "লালমনিরহাট"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_33
+msgid "Manikganj"
+msgstr "মানিকগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_34
+msgid "Mymensingh"
+msgstr "ময়মনসিংহ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_35
+msgid "Munshiganj"
+msgstr "মুন্সিগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_36
+msgid "Madaripur"
+msgstr "মাদারীপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_37
+msgid "Magura"
+msgstr "মাগুরা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_38
+msgid "Moulvibazar"
+msgstr "মৌলভীবাজার"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_39
+msgid "Meherpur"
+msgstr "মেহেরপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_40
+msgid "Narayanganj"
+msgstr "নারায়ণগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_41
+msgid "Netrakona"
+msgstr "নেত্রকোনা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_42
+msgid "Narsingdi"
+msgstr "নরসিংদী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_43
+msgid "Narail"
+msgstr "নড়াইল"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_44
+msgid "Natore"
+msgstr "নাটোর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_45
+msgid "Chapai Nawabganj"
+msgstr "চাঁপাইনবাবগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_46
+msgid "Nilphamari"
+msgstr "নীলফামারী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_47
+msgid "Noakhali"
+msgstr "নোয়াখালী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_48
+msgid "Naogaon"
+msgstr "নওগাঁ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_49
+msgid "Pabna"
+msgstr "পাবনা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_50
+msgid "Pirojpur"
+msgstr "পিরোজপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_51
+msgid "Patuakhali"
+msgstr "পটুয়াখালী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_52
+msgid "Panchagarh"
+msgstr "পঞ্চগড়"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_53
+msgid "Rajbari"
+msgstr "রাজবাড়ী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_54
+msgid "Rajshahi"
+msgstr "রাজশাহী"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_55
+msgid "Rangpur"
+msgstr "রংপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_56
+msgid "Rangamati"
+msgstr "রাঙ্গামাটি"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_57
+msgid "Sherpur"
+msgstr "শেরপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_58
+msgid "Satkhira"
+msgstr "সাতক্ষীরা"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_59
+msgid "Sirajganj"
+msgstr "সিরাজগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_60
+msgid "Sylhet"
+msgstr "সিলেট"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_61
+msgid "Sunamganj"
+msgstr "সুনামগঞ্জ"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_62
+msgid "Shariatpur"
+msgstr "শরীয়তপুর"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_63
+msgid "Tangail"
+msgstr "টাঙ্গাইল"
+
+#. module: shopnoshiri_suite
+#: model:res.country.state,name:shopnoshiri_suite.state_bd_64
+msgid "Thakurgaon"
+msgstr "ঠাকুরগাঁও"

@@ -1,6 +1,6 @@
 {
     'name': 'Shopnoshiri Business Suite',
-    'version': '17.0.1.0.0',
+    'version': '17.0.3.0.0',
     'summary': 'Dashboard, financial reports, settings and Bangladesh setup for the shop, the till and the books',
     'category': 'Sales',
     'license': 'LGPL-3',

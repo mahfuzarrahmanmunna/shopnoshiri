@@ -1,12 +1,45 @@
 <odoo>
 <template id="products" inherit_id="website_sale.products" priority="90">
   <xpath expr="//div[@id='products_grid']" position="before">
-    <div class="sn-shop-head o_not_editable"><h1 class="sn-h"><t t-if="search">Results for “<t t-out="search"/>”</t><t t-elif="category" t-out="category.name"/><t t-else="">Everything</t></h1><p><t t-out="search_count"/> <t t-if="search_count == 1">product</t><t t-else="">products</t></p></div>
+    <div class="sn-shop-head o_not_editable">
+      <div><h1 class="sn-h"><t t-if="search">“<t t-out="search"/>”</t><t t-elif="category" t-out="category.name"/><t t-else="">All sarees</t></h1>
+        <p><t t-if="category and category.sn_note"><t t-out="category.sn_note"/>, </t><t t-out="search_count"/> pcs</p></div>
+      <t t-set="sn_top" t-value="category and (category.parent_id or category)"/>
+      <nav class="sn-chips" aria-label="Type">
+        <a href="/shop" t-att-aria-current="'true' if not category else None">All</a>
+        <a t-foreach="website._sn_categories()" t-as="c" t-attf-href="/shop/category/#{slug(c)}" t-att-aria-current="'true' if c == sn_top else None" t-out="c.name"/>
+      </nav>
+      <t t-set="sn_kids" t-value="website._sn_categories(sn_top) if sn_top else ()"/>
+      <nav t-if="len(sn_kids) &gt; 1" class="sn-chips sn-chips-2" aria-label="Collection">
+        <a t-foreach="sn_kids" t-as="c" t-attf-href="/shop/category/#{slug(c)}" t-att-aria-current="'true' if c == category else None" t-out="c.name"/>
+      </nav>
+      <t t-set="sn_tones" t-value="website._sn_colours(category)"/>
+      <nav t-if="len(sn_tones) &gt; 1" class="sn-tones" aria-label="Colour">
+        <t t-foreach="sn_tones" t-as="v"><t t-set="sn_on" t-value="v.id in attrib_set"/>
+          <a t-att-href="keep('/shop/category/%s' % slug(category) if category else '/shop', attrib=None if sn_on else '%s-%s' % (v.attribute_id.id, v.id))" t-att-aria-current="'true' if sn_on else None" rel="nofollow"><i t-attf-style="background:#{v.html_color}"/><t t-out="v.name"/></a></t>
+      </nav>
+    </div>
   </xpath>
+  <xpath expr="//t[@t-if='not search']/h3" position="replace"><h3 class="mt8">No sarees match this choice</h3></xpath>
+  <xpath expr="//t[@t-if='not search']/p" position="replace"><p><a href="/shop">See all sarees</a></p></xpath>
 </template>
+
 <template id="product" inherit_id="website_sale.product" priority="90">
-  <xpath expr="//t[@t-call='website_sale.shop_product_images']" position="after">
-    <button t-if="product.sn_has_model" type="button" class="sn-turn o_not_editable" t-att-data-model="product._sn_model_url()">Turn it around</button>
+  <xpath expr="//a[@id='add_to_cart']" position="replace">
+    <a data-animation-selector=".o_wsale_product_images" role="button" id="add_to_cart" class="btn btn-primary js_check_product a-submit flex-grow-1" href="#">Add to bag</a>
   </xpath>
+  <xpath expr="//div[@id='o_product_terms_and_share']" position="before">
+    <p t-if="website._sn_messenger()" class="sn-ask o_not_editable">A question about this one? <a t-att-href="website._sn_messenger()" target="_blank" rel="noopener">Message us</a><t t-if="product.default_code">, code <b t-out="product.default_code"/></t></p>
+  </xpath>
+  <xpath expr="//section[@id='product_detail']" position="after">
+    <t t-set="sn_more" t-value="product._sn_siblings()"/>
+    <section t-if="sn_more" class="sn-picks sn-more o_not_editable">
+      <div class="sn-row"><h2 class="sn-h">More from this collection</h2><a class="sn-link" t-attf-href="/shop/category/#{slug(product.public_categ_ids[0])}" t-out="product.public_categ_ids[0].name"/></div>
+      <div class="sn-grid"><t t-foreach="sn_more" t-as="p"><t t-call="shopnoshiri_website.card"/></t></div>
+    </section>
+  </xpath>
+  <xpath expr="//ol[hasclass('breadcrumb')]//a" position="replace"><a href="/shop">All sarees</a></xpath>
 </template>
+<template id="sort" inherit_id="website_sale.sort" priority="90"><xpath expr="//small" position="replace"><small class="d-none d-lg-inline text-muted">Sort by</small></xpath></template>
+<template id="wish" inherit_id="website_sale_wishlist.product_add_to_wishlist" priority="90"><xpath expr="//button" position="replace"><button t-if="product_variant" type="button" class="btn btn-link px-0 pe-3 o_add_wishlist_dyn" t-att-disabled="in_wish or None" t-att-data-product-template-id="product.id" t-att-data-product-product-id="product_variant.id" data-action="o_wishlist"><i class="fa fa-heart-o me-2" aria-hidden="true"/>Save for later</button></xpath></template>
 </odoo>

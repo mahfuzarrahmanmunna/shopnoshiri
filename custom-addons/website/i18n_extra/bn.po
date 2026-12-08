@@ -1,0 +1,293 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
+#: model_terms:ir.ui.view,arch_db:website.list_website_public_pages
+msgid "'. Showing results for '"
+msgstr "'। দেখানো হচ্ছে '"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus_thanks_ir_ui_view
+msgid "<span class=\"fa fa-check-circle\"/>\n                                            <span>Your message has been sent <b>successfully</b></span>"
+msgstr "<span class=\"fa fa-check-circle\"/> <span>আপনার বার্তা <b>পৌঁছে গেছে</b></span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+msgid "<span class=\"s_website_form_label_content\">Company</span>"
+msgstr "<span class=\"s_website_form_label_content\">প্রতিষ্ঠান</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+msgid "<span class=\"s_website_form_label_content\">Email</span>\n                                                            <span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_label_content\">ইমেইল</span> <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+msgid "<span class=\"s_website_form_label_content\">Name</span>\n                                                            <span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_label_content\">নাম</span> <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+#: model_terms:ir.ui.view,arch_db:website.s_website_form
+msgid "<span class=\"s_website_form_label_content\">Phone Number</span>"
+msgstr "<span class=\"s_website_form_label_content\">ফোন নম্বর</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+msgid "<span class=\"s_website_form_label_content\">Question</span>\n                                                            <span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_label_content\">প্রশ্ন</span> <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+msgid "<span class=\"s_website_form_label_content\">Subject</span>\n                                                            <span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_label_content\">বিষয়</span> <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_website_form
+msgid "<span class=\"s_website_form_label_content\">Subject</span>\n                                <span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_label_content\">বিষয়</span> <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_process_steps
+msgid "Add to cart"
+msgstr "ব্যাগে রাখুন"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_google_map_options
+#: model_terms:ir.ui.view,arch_db:website.s_map_options
+msgid "Address"
+msgstr "ঠিকানা"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/snippets/s_website_form/000.js:0
+msgid "An error has occured, the form has not been sent."
+msgstr "সমস্যা হয়েছে, ফর্মটি পাঠানো যায়নি।"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/dialog/dialog.js:0
+#: code:addons/website/static/src/components/dialog/page_properties.js:0
+#: code:addons/website/static/src/components/dialog/page_properties.xml:0
+#: code:addons/website/static/src/js/utils.js:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+#: code:addons/website/static/src/xml/website.xml:0
+#: model_terms:ir.ui.view,arch_db:website.qweb_500
+#: model_terms:ir.ui.view,arch_db:website.view_edit_robots
+#: model_terms:ir.ui.view,arch_db:website.view_website_form_view_themes_modal
+msgid "Cancel"
+msgstr "বাতিল"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
+#: code:addons/website/static/src/components/views/theme_preview.xml:0
+#: code:addons/website/static/src/components/views/theme_preview.xml:0
+#: code:addons/website/static/src/snippets/s_image_gallery/000.xml:0
+#: code:addons/website/static/src/xml/website.xml:0
+#: model_terms:ir.ui.view,arch_db:website.bs_debug_view
+#: model_terms:ir.ui.view,arch_db:website.qweb_500
+#: model_terms:ir.ui.view,arch_db:website.s_popup
+#: model_terms:ir.ui.view,arch_db:website.show_website_info
+#: model_terms:ir.ui.view,arch_db:website.template_header_hamburger
+#: model_terms:ir.ui.view,arch_db:website.template_header_mobile
+msgid "Close"
+msgstr "বন্ধ"
+
+#. module: website
+#. odoo-python
+#: code:addons/website/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:website.header_call_to_action
+#: model_terms:ir.ui.view,arch_db:website.s_text_block_h2_contact
+msgid "Contact Us"
+msgstr "যোগাযোগ করুন"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+#: model_terms:ir.ui.view,arch_db:website.footer_custom
+#: model_terms:ir.ui.view,arch_db:website.s_call_to_action
+#: model_terms:ir.ui.view,arch_db:website.s_carousel
+#: model_terms:ir.ui.view,arch_db:website.s_comparisons
+#: model_terms:ir.ui.view,arch_db:website.s_cover
+#: model_terms:ir.ui.view,arch_db:website.s_text_cover
+#: model_terms:ir.ui.view,arch_db:website.template_footer_headline
+msgid "Contact us"
+msgstr "যোগাযোগ"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.snippet_options
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_kanban
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_search
+msgid "Country"
+msgstr "দেশ"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_form
+msgid "Details"
+msgstr "তথ্য"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/edit_head_body_dialog/edit_head_body_dialog.xml:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+msgid "Discard"
+msgstr "বাদ দিন"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_countdown_options
+msgid "Due Date"
+msgstr "শেষ তারিখ"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/client_actions/website_preview/website_preview.xml:0
+#: code:addons/website/static/src/js/editor/snippets.options.js:0
+#: code:addons/website/static/src/systray_items/edit_website.js:0
+#: model_terms:ir.ui.view,arch_db:website.publish_management
+#: model_terms:ir.ui.view,arch_db:website.s_embed_code_options
+msgid "Edit"
+msgstr "বদলান"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_share
+#: model_terms:ir.ui.view,arch_db:website.s_website_form_options
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_kanban
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_tree
+msgid "Email"
+msgstr "ইমেইল"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/dialog/edit_menu.xml:0
+#: code:addons/website/static/src/components/dialog/edit_menu.xml:0
+#: model_terms:ir.ui.view,arch_db:website.bs_debug_view
+#: model_terms:ir.ui.view,arch_db:website.footer_custom
+#: model_terms:ir.ui.view,arch_db:website.s_tabs
+#: model_terms:ir.ui.view,arch_db:website.template_footer_contact
+#: model_terms:ir.ui.view,arch_db:website.template_footer_headline
+#: model_terms:ir.ui.view,arch_db:website.template_footer_links
+#: model_terms:ir.ui.view,arch_db:website.template_footer_minimalist
+msgid "Home"
+msgstr "হোম"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/dialog/edit_menu.xml:0
+#: model_terms:ir.ui.view,arch_db:website.menu_search
+#: model_terms:ir.ui.view,arch_db:website.website_page_properties_view_form
+#: model_terms:ir.ui.view,arch_db:website.website_visitor_view_tree
+msgid "Name"
+msgstr "নাম"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/snippets/s_searchbar/000.xml:0
+#: model_terms:ir.ui.view,arch_db:website.list_website_public_pages
+msgid "No results found for '"
+msgstr "পাওয়া যায়নি '"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_page_properties_view_form
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_process_steps
+msgid "Pay"
+msgstr "পেমেন্ট করুন"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/snippets/s_website_form/000.js:0
+msgid "Please fill in the form correctly."
+msgstr "ফর্মটি ঠিকভাবে পূরণ করুন।"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/systray_items/new_content.js:0
+#: model_terms:ir.ui.view,arch_db:website.s_product_catalog_add_product_widget
+msgid "Product"
+msgstr "পণ্য"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.footer_custom
+#: model_terms:ir.ui.view,arch_db:website.s_mega_menu_cards
+#: model_terms:ir.ui.view,arch_db:website.template_footer_contact
+#: model_terms:ir.ui.view,arch_db:website.template_footer_minimalist
+msgid "Products"
+msgstr "পণ্য"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/xml/website.editor.xml:0
+msgid "Remove"
+msgstr "বাদ দিন"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/components/dialog/edit_menu.js:0
+#: code:addons/website/static/src/components/dialog/seo.js:0
+#: code:addons/website/static/src/components/edit_head_body_dialog/edit_head_body_dialog.xml:0
+#: code:addons/website/static/src/components/resource_editor/resource_editor.xml:0
+#: code:addons/website/static/src/snippets/s_website_form/options.js:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+#: code:addons/website/static/src/xml/website.editor.xml:0
+#: model_terms:ir.ui.view,arch_db:website.view_edit_robots
+msgid "Save"
+msgstr "রাখুন"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/js/backend/view_hierarchy/hierarchy_navbar.xml:0
+#: code:addons/website/static/src/js/backend/view_hierarchy/hierarchy_navbar.xml:0
+#: model_terms:ir.ui.view,arch_db:website.bs_debug_view
+#: model_terms:ir.ui.view,arch_db:website.header_search_box
+#: model_terms:ir.ui.view,arch_db:website.snippets
+#: model_terms:ir.ui.view,arch_db:website.website_search_box
+msgid "Search"
+msgstr "খুঁজুন"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_process_steps
+msgid "Sign in"
+msgstr "লগইন করুন"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus
+#: model_terms:ir.ui.view,arch_db:website.s_website_form
+msgid "Submit"
+msgstr "পাঠান"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus_thanks_ir_ui_view
+msgid "Thank You!"
+msgstr "ধন্যবাদ!"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.s_alert_options
+#: model_terms:ir.ui.view,arch_db:website.snippet_options
+msgid "Warning"
+msgstr "সতর্কতা"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus_thanks_ir_ui_view
+msgid "We will get back to you shortly."
+msgstr "শিগগিরই উত্তর দেব।"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/js/send_mail_form.js:0
+msgid "Your Email"
+msgstr "আপনার ইমেইল"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/js/send_mail_form.js:0
+msgid "Your Name"
+msgstr "আপনার নাম"

@@ -6,7 +6,7 @@
       <table class="table table-sm" style="font-variant-numeric:tabular-nums">
         <thead><tr><th/><th t-foreach="rep['cols']" t-as="c" class="text-end" t-out="c"/></tr></thead>
         <tbody>
-          <tr t-foreach="rep['rows']" t-as="x" t-att-style="{'head':'font-weight:700','sub':'font-weight:600;border-top:1px solid #999','total':'font-weight:700;font-size:1.1em;background:#EEF3FC;border-top:2px solid #1B2170'}.get(x['k'],'')">
+          <tr t-foreach="rep['rows']" t-as="x" t-att-style="{'head':'font-weight:700','sub':'font-weight:600;border-top:1px solid #999','total':'font-weight:700;font-size:1.1em;background:#F7F2F3;border-top:2px solid #1A1315'}.get(x['k'],'')">
             <td t-att-style="'padding-left:28px' if x['k']=='line' else ''" t-out="x['name']"/>
             <td t-foreach="x['v']" t-as="v" class="text-end" style="white-space:nowrap"><t t-if="v != ''" t-out="'{:,.2f}'.format(v + 0.0)"/></td>
           </tr>

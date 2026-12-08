@@ -1,7 +1,7 @@
 {
     'name': 'Shopnoshiri Storefront',
-    'version': '17.0.1.0.0',
-    'summary': 'The staircase storefront: three.js, GSAP and Lenis on top of Odoo eCommerce',
+    'version': '17.0.3.0.0',
+    'summary': 'The saree storefront on top of Odoo eCommerce',
     'category': 'Website',
     'license': 'LGPL-3',
     'author': 'Shopnoshiri',

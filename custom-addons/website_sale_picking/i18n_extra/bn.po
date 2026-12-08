@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: website_sale_picking
+#: model_terms:ir.ui.view,arch_db:website_sale_picking.payment_confirmation_status
+msgid "<span class=\"text-muted\"> (On site picking)</span>"
+msgstr "<span class=\"text-muted\"> (দোকান থেকে সংগ্রহ)</span>"
+
+#. module: website_sale_picking
+#. odoo-javascript
+#: code:addons/website_sale_picking/static/src/js/payment_form.js:0
+msgid "If you believe that it is an error, please contact the website administrator."
+msgstr "ভুল মনে হলে আমাদের জানান।"

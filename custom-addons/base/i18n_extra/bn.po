@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: base
+#: model:res.country,name:base.bd
+msgid "Bangladesh"
+msgstr "বাংলাদেশ"

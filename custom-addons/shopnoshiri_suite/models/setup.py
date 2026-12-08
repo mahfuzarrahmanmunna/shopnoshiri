@@ -12,12 +12,41 @@ class Setup(models.AbstractModel):
     # ------------------------------------------------------------------ entry point
     @api.model
     def _apply(self):
+        self._languages()
         self._company()
         self._features()
         self._accounting()
         self._payments_and_delivery()
         self._pos()
         self._website()
+        self._bangla_names()
+
+    @api.model
+    def _languages(self):
+        """English at the shop's own address, Bangla under /bn."""
+        Lang = self.env['res.lang'].with_context(active_test=False)
+        bn = Lang.search([('code', '=', 'bn_BD')]) or Lang.create({
+            'name': 'Bangla / বাংলা', 'code': 'bn_BD', 'iso_code': 'bn', 'url_code': 'bn', 'grouping': '[3,0]', 'date_format': '%d/%m/%Y', 'time_format': '%H:%M:%S'})
+        bn.active = True
+        en = Lang.search([('code', '=', 'en_US')])
+        for w in self.env['website'].search([]):
+            w.write({'language_ids': [Command.set((bn | en).ids)], 'default_lang_id': en.id, 'auto_redirect_lang': False})
+
+    @api.model
+    def _bangla_names(self):
+        """Delivery and payment names the customer reads at checkout."""
+        bn = self.with_context(lang='bn_BD')
+        for xid, text in (('carrier_dhaka', 'হোম ডেলিভারি, ঢাকার ভেতরে'), ('carrier_outside', 'কুরিয়ার, ঢাকার বাইরে'), ('provider_cod', 'ক্যাশ অন ডেলিভারি'), ('method_cod', 'ক্যাশ অন ডেলিভারি'),
+                          ('provider_bkash', 'বিকাশ'), ('method_bkash', 'বিকাশ'), ('provider_nagad', 'নগদ'), ('method_nagad', 'নগদ')):
+            rec = bn._ref(xid)
+            if rec:
+                rec.name = text
+                if xid.startswith('carrier_'):
+                    rec.product_id.name = text
+        bn.env['delivery.carrier'].search([('delivery_type', '=', 'onsite')], limit=1).name = 'দোকান থেকে নিয়ে যাব'
+        store = bn.env['payment.provider'].search([('custom_mode', '=', 'onsite')], limit=1)
+        store.name = 'দোকানে পেমেন্ট'
+        store.payment_method_ids.name = 'দোকানে পেমেন্ট'
 
     def _xid(self, name, record):
         self.env['ir.model.data']._update_xmlids([{'xml_id': 'shopnoshiri_suite.' + name, 'record': record, 'noupdate': True}])
@@ -32,7 +61,7 @@ class Setup(models.AbstractModel):
             logo = base64.b64encode(f.read())
         if c.uses_default_logo:
             c.logo = logo
-        c.write({'primary_color': '#1B2170', 'secondary_color': '#F2674B', 'anglo_saxon_accounting': True,
+        c.write({'primary_color': '#B82339', 'secondary_color': '#1A1315', 'anglo_saxon_accounting': True,
                  'external_report_layout_id': self.env.ref('web.external_layout_bold').id})
         self.env.ref('base.bd').write({'state_required': True, 'address_format': '%(street)s\n%(street2)s\n%(city)s, %(state_name)s %(zip)s\n%(country_name)s'})
         bdt = self.env.ref('base.BDT')
@@ -125,10 +154,12 @@ class Setup(models.AbstractModel):
         icp.set_param('shopnoshiri.nagad', nagad or False)
         send = Markup('<p>Send the exact total to <strong>%s</strong> (%s) and use the order number below as the reference. '
                       'We confirm your order once the money arrives.</p>')
-        for key, on, msg in (
-            ('cod', cod, Markup('<p>Thank you. Your order is confirmed. Please keep the exact amount ready for the rider.</p>')),
-            ('bkash', bool(bkash), send % (bkash or '', 'bKash')),
-            ('nagad', bool(nagad), send % (nagad or '', 'Nagad')),
+        send_bn = Markup('<p>মোট টাকা <strong>%s</strong> (%s) নম্বরে পাঠান, রেফারেন্সে নিচের অর্ডার নম্বরটি দিন। টাকা পেলে আমরা অর্ডার নিশ্চিত করব।</p>')
+        for key, on, msg, msg_bn in (
+            ('cod', cod, Markup('<p>Thank you. Your order is confirmed. Please keep the exact amount ready for the rider.</p>'),
+             Markup('<p>ধন্যবাদ। আপনার অর্ডার নিশ্চিত হয়েছে। ডেলিভারির সময় টাকাটা হাতে রাখুন।</p>')),
+            ('bkash', bool(bkash), send % (bkash or '', 'bKash'), send_bn % (bkash or '', 'বিকাশ')),
+            ('nagad', bool(nagad), send % (nagad or '', 'Nagad'), send_bn % (nagad or '', 'নগদ')),
         ):
             provider, method = self._ref('provider_' + key), self._ref('method_' + key)
             if not provider:
@@ -138,7 +169,8 @@ class Setup(models.AbstractModel):
             vals = {'pending_msg': msg}
             if provider.state != state:
                 vals.update(state=state, is_published=on)
-            provider.write(vals)
+            provider.with_context(lang='en_US').write(vals)
+            provider.with_context(lang='bn_BD').pending_msg = msg_bn
             if method and method.active != on:
                 method.sudo().active = on
 
@@ -171,7 +203,7 @@ class Setup(models.AbstractModel):
 
     def _website(self):
         w = self.env['website'].search([], limit=1)
-        w.write({'name': 'Shopnoshiri', 'shop_ppg': 16, 'shop_ppr': 4, 'add_to_cart_action': 'stay', 'account_on_checkout': 'optional'})
+        w.write({'name': 'Shopnoshiri', 'shop_ppg': 24, 'shop_ppr': 4, 'add_to_cart_action': 'stay', 'account_on_checkout': 'optional'})
         # visitors start checkout with Bangladesh selected, so the district list is ready
         w.user_id.sudo().partner_id.country_id = self.env.ref('base.bd')
         self.env['ir.ui.view'].with_context(active_test=False).search([('key', '=', 'website_sale.address_b2b')]).write({'active': False})

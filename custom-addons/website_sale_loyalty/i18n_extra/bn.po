@@ -1,0 +1,34 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.modify_code_form
+msgid "Claim"
+msgstr "নিন"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.sale_coupon_result
+msgid "Gift card or discount code..."
+msgstr "গিফট কার্ড বা ডিসকাউন্ট কোড"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.modify_code_form
+msgid "Invalid or expired promo code."
+msgstr "কোডটি ভুল অথবা মেয়াদ শেষ।"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.modify_code_form
+msgid "Pay with eWallet"
+msgstr "ই-ওয়ালেট দিয়ে দিন"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.modify_code_form
+msgid "Use"
+msgstr "ব্যবহার করুন"
+
+#. module: website_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_sale_loyalty.modify_code_form
+msgid "You have successfully applied the following code:"
+msgstr "এই কোডটি প্রয়োগ হয়েছে:"

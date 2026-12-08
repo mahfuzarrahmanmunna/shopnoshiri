@@ -17,3 +17,9 @@ class PaymentTransaction(models.Model):
         for tx in txs.filtered('provider_id.sn_auto_confirm'):
             tx.sale_order_ids.filtered(lambda so: so.state in ('draft', 'sent')).with_context(send_email=True).action_confirm()
         return txs
+
+
+class PaymentMethodName(models.Model):
+    _inherit = 'payment.method'
+
+    name = fields.Char(translate=True)  # read at checkout in Bangla and English

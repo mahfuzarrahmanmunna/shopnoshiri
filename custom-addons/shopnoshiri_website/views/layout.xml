@@ -50,7 +50,7 @@
         <li t-if="website.sn_hotline"><a t-attf-href="tel:#{website.sn_hotline}" t-out="website.sn_hotline"/></li>
         <li t-if="website.sn_address" t-out="website.sn_address"/><li t-if="website.sn_hours" t-out="website.sn_hours"/></ul></div>
     </div>
-    <p class="sn-legal">© <t t-out="datetime.datetime.now().year"/> <t t-out="res_company.name"/></p>
+    <p class="sn-legal"><span>© <t t-out="datetime.datetime.now().year"/> <t t-out="res_company.name"/></span><span class="sn-dev">Developed by <a href="http://retailsoftbd.com/" target="_blank" rel="noopener">RetailSoftBD</a></span></p>
     <a t-if="website.sn_whatsapp" class="sn-wa" t-attf-href="https://wa.me/#{website.sn_whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </template>

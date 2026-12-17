@@ -23,7 +23,7 @@
     'assets': {
         'web._assets_primary_variables': [('prepend', 'shopnoshiri_suite/static/src/scss/brand.scss')],
         'web.assets_backend': ['shopnoshiri_suite/static/src/dashboard/*'],
-        'point_of_sale._assets_pos': ['shopnoshiri_suite/static/src/scss/pos.scss'],
+        'point_of_sale._assets_pos': ['shopnoshiri_suite/static/src/scss/pos.scss', 'shopnoshiri_suite/static/src/pos/*'],
     },
     'post_init_hook': 'post_init',
     'application': True,

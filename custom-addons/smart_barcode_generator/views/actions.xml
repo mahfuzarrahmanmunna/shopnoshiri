@@ -1,0 +1,18 @@
+<odoo>
+    <record id="action_generate_variant_barcodes" model="ir.actions.server">
+        <field name="name">Generate Missing Barcodes</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_smart_generate_barcodes()</field>
+    </record>
+    <record id="action_generate_template_barcodes" model="ir.actions.server">
+        <field name="name">Generate Missing Barcodes</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_smart_generate_barcodes()</field>
+    </record>
+</odoo>

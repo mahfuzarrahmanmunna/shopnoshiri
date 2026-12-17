@@ -1,0 +1,64 @@
+// ============================================================================
+// Shopnoshiri: design tokens (built by RetailSoftBD)
+// Prepended to web._assets_primary_variables so they win over Odoo's
+// `!default` declarations in every bundle (backend, frontend, POS, kiosk).
+//
+// Palette taken from the Shopnoshiri logo and website:
+//   red   #B82339 : primary actions, links in the navbar, brand
+//   deep  #8E1529 : selection, focus, hover
+//   ink   #1A1315 : text and headings
+//   paper #F7F2F3 : soft surfaces
+// Status colours keep their meaning: success green, warning orange, danger red.
+// Surfaces are warm greys so the brand red stays the only colour.
+// ============================================================================
+
+// Neutrals (warm greys)
+$o-white:    #ffffff;
+$o-gray-100: #F7F2F3;
+$o-gray-200: #E4DADC;
+$o-gray-300: #CFC3C6;
+$o-gray-400: #A39497;
+$o-gray-500: #6B5E61;
+$o-gray-600: #54474A;
+$o-gray-700: #3D3134;
+$o-gray-800: #2A1F22;
+$o-gray-900: #1A1315;
+$o-black:    #0E0A0B;
+
+// Brand
+$rs-ink:    #B82339;
+$rs-accent: #8E1529;
+$rs-red:    #d0142c;
+$rs-orange: #f28c13;
+
+$o-community-color: $rs-ink;
+$o-brand-odoo:      $rs-ink;
+$o-brand-primary:   $rs-ink;
+$o-brand-secondary: $o-gray-500;
+$o-action:          $rs-ink;
+
+// Semantic colours
+$o-success: #2E7D4F;
+$o-info:    #1d6fa5;
+$o-warning: $rs-orange;
+$o-danger:  $rs-red;
+
+// Surfaces & text
+$o-main-bg-color:         #FBF8F8;
+$o-main-text-color:       $o-gray-700;
+$o-main-headings-color:   $o-gray-900;
+$o-main-link-color:       $rs-accent;
+$o-view-background-color: #ffffff;
+$o-component-active-bg:     #FBEFF1;
+$o-component-active-border: $rs-accent;
+
+// Typography: Inter when available, Noto Sans Bengali for Bangla text
+$o-system-fonts: ("Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", "Noto Sans Bengali", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+
+// Backend top bar: white, hairline border, dark text
+$o-navbar-background:         #ffffff;
+$o-navbar-border-bottom:      1px solid $o-gray-200;
+$o-navbar-entry-color:        $o-gray-700;
+$o-navbar-entry-color--hover: $rs-ink;
+$o-navbar-entry-bg--hover:    $o-gray-100;
+$o-navbar-badge-bg:           $rs-red;

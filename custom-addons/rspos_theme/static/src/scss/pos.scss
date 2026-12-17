@@ -1,0 +1,371 @@
+// ============================================================================
+// Shopnoshiri — register UI
+// Monochrome surfaces, hairline borders, soft radii; deep red marks selection and
+// the primary "Pay" action only.
+// ============================================================================
+
+$rs-ink: #1A1315;      // ink: text, totals, active keys
+$rs-accent: #8E1529;
+$rs-accent-soft: #FBEFF1;
+$rs-line: #E4DADC;
+$rs-muted: #6B5E61;
+$rs-radius: 12px;
+$rs-radius-sm: 8px;
+$rs-shadow: 0 1px 2px rgba(26, 19, 21, .04), 0 1px 3px rgba(26, 19, 21, .05);
+$rs-shadow-lg: 0 10px 28px rgba(26, 19, 21, .10);
+
+.pos {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    color: #2A1F22;
+}
+
+// ---- Top bar ------------------------------------------------------------
+.pos .pos-topheader {
+    background: #fff !important;
+    border-bottom: 1px solid $rs-line !important;
+
+    .navbar-button,
+    .btn-light {
+        background: transparent;
+        border: 0;
+        color: #3D3134;
+        &:hover { background: #F7F2F3; }
+    }
+    .status-buttons > div { color: #3D3134; }
+}
+
+.rs-pos-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+
+    .rs-pos-logo {
+        height: 30px;
+        width: auto;
+    }
+    .rs-pos-mark-sub {
+        font-size: .8rem;
+        font-weight: 500;
+        color: $rs-muted;
+        padding-left: 12px;
+        border-left: 1px solid $rs-line;
+        white-space: nowrap;
+    }
+}
+
+// Thin brand stripe under the POS top bar
+.pos .pos-topheader { position: relative; }
+.pos .pos-topheader::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #B82339 0 33.3%, #8E1529 33.3% 66.6%, #1A1315 66.6% 100%);
+    pointer-events: none;
+}
+
+.pos .sub-menu {
+    border: 1px solid $rs-line;
+    border-radius: $rs-radius;
+    padding: 4px;
+    .dropdown-item { border-radius: $rs-radius-sm; }
+}
+
+// ---- Surfaces -----------------------------------------------------------
+.pos .product-screen,
+.pos .payment-screen { background: #FBF8F8 !important; }
+.pos .rightpane      { background: #FBF8F8 !important; }
+.pos .leftpane {
+    background: #fff !important;
+    border-color: $rs-line !important;
+}
+
+// ---- Search & categories ------------------------------------------------
+.pos .products-widget-control {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid $rs-line;
+}
+.pos .category-button {
+    background: #fff;
+    border: 1px solid $rs-line;
+    border-radius: 999px !important;
+    margin: 2px;
+    padding: 4px 14px !important;
+    color: #3D3134;
+    font-weight: 500;
+
+    &:hover { border-color: #A39497; background: #fff; }
+    &.active, &.btn-primary {
+        background: $rs-ink;
+        border-color: $rs-ink;
+        color: #fff;
+    }
+}
+.pos .pos-search-bar,
+.pos .search-bar-container input,
+.pos input.form-control {
+    border-radius: $rs-radius-sm;
+    border-color: $rs-line;
+    &:focus {
+        border-color: $rs-accent;
+        box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+    }
+}
+
+// ---- Product grid -------------------------------------------------------
+.pos .product-list {
+    gap: 12px;
+    padding: 12px !important;
+}
+.pos .product {
+    background: #fff !important;
+    border: 1px solid $rs-line !important;
+    border-radius: $rs-radius !important;
+    box-shadow: $rs-shadow;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+
+    &:hover {
+        border-color: #A39497 !important;
+        box-shadow: $rs-shadow-lg;
+        transform: translateY(-1px);
+    }
+    &:active { transform: translateY(0); }
+
+    .product-img img {
+        background: #F7F2F3;
+        object-fit: cover;
+    }
+    .product-name {
+        font-weight: 600 !important;
+        color: $rs-ink;
+        font-size: .88rem;
+    }
+    .price-tag {
+        color: $rs-ink !important;
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+    }
+    // Odoo draws a grey corner triangle; use a small round "i" chip instead
+    .product-information-tag {
+        width: 20px;
+        height: 20px;
+        top: 6px;
+        right: 6px;
+        border: 0;
+        border-radius: 50%;
+        background: #F7F2F3;
+        color: $rs-muted;
+        font-size: 10px;
+        line-height: 20px;
+        opacity: 0;
+        transition: opacity .12s ease;
+    }
+    .product-information-tag-logo {
+        position: static;
+        line-height: 20px;
+    }
+    &:hover .product-information-tag { opacity: 1; }
+}
+
+// ---- Order lines --------------------------------------------------------
+.pos .order-container,
+.pos .order { background: #fff; }
+
+.pos .orderline {
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid #F7F2F3;
+    transition: background .1s ease;
+
+    .product-name { font-weight: 600 !important; color: $rs-ink; }
+    .price, .product-price {
+        font-variant-numeric: tabular-nums;
+        color: $rs-ink;
+    }
+    .info-list { color: $rs-muted; }
+
+    &:hover { background: #FBF8F8; }
+    &.selected {
+        background: $rs-accent-soft !important;
+        border-left-color: $rs-accent;
+    }
+}
+.pos .order-summary,
+.pos .order .summary {
+    border-top: 1px solid $rs-line;
+    font-variant-numeric: tabular-nums;
+    .total { color: $rs-ink; font-weight: 700; }
+}
+
+// ---- Control buttons ----------------------------------------------------
+.pos .control-buttons {
+    background: #fff !important;
+    gap: 6px;
+    padding: 8px;
+    border-color: $rs-line !important;
+}
+.pos .control-button {
+    background: #fff !important;
+    border: 1px solid $rs-line !important;
+    border-radius: $rs-radius-sm !important;
+    font-weight: 500 !important;
+    color: #3D3134;
+    &:hover { background: #F7F2F3 !important; border-color: #CFC3C6 !important; }
+}
+
+// ---- Numpad & action pad ------------------------------------------------
+.pos .pads { border-color: $rs-line !important; background: #fff; }
+.pos .numpad {
+    padding: 6px;
+    gap: 6px 0;
+
+    > .btn {
+        background: #fff;
+        border: 1px solid $rs-line !important;
+        border-radius: $rs-radius-sm !important;
+        margin: 0 3px;
+        width: calc(25% - 6px);
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+        color: $rs-ink;
+        &:hover  { background: #F7F2F3; }
+        &.active { background: $rs-ink; color: #fff; border-color: $rs-ink !important; }
+    }
+}
+.pos .actionpad {
+    padding: 6px !important;
+    gap: 6px;
+    border-color: $rs-line !important;
+
+    .set-partner {
+        border: 1px solid $rs-line;
+        border-radius: $rs-radius-sm !important;
+        background: #fff;
+    }
+}
+
+// Primary call-to-action: the one place the brand red fills a surface
+.pos .pay-order-button,
+.pos .button.next.validation.highlight,
+.pos .validation-button:not(.secondary) {
+    background: #B82339 !important;
+    border-color: #B82339 !important;
+    color: #fff !important;
+    border-radius: $rs-radius-sm !important;
+    &:hover { background: $rs-accent !important; border-color: $rs-accent !important; }
+
+    .pay-circle { background: rgba(255, 255, 255, .16); border-radius: 50%; }
+}
+
+// ---- Payment screen -----------------------------------------------------
+.pos .payment-screen {
+    .left-content, .right-content { background: #fff !important; }
+    .center-content { background: #FBF8F8 !important; border-color: $rs-line !important; }
+
+    .paymentmethod,
+    .payment-buttons .button {
+        background: #fff;
+        border: 1px solid $rs-line !important;
+        border-radius: $rs-radius-sm !important;
+        margin: 4px 8px;
+        &:hover { border-color: #A39497 !important; }
+    }
+    .paymentline.selected {
+        background: $rs-accent-soft;
+        border-left: 3px solid $rs-accent;
+    }
+    .payment-status-total-due,
+    .total {
+        font-variant-numeric: tabular-nums;
+        color: $rs-ink !important;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+    .button.back {
+        background: #fff !important;
+        border: 1px solid $rs-line !important;
+        border-radius: $rs-radius-sm !important;
+        color: #3D3134 !important;
+        &:hover { background: #F7F2F3 !important; }
+    }
+    // Validate before the order is fully paid: quiet, clearly inactive
+    .button.next.validation.disabled,
+    .validation-button.secondary {
+        background: #F7F2F3 !important;
+        border-color: #F7F2F3 !important;
+        color: #A39497 !important;
+    }
+}
+
+// ---- Popups -------------------------------------------------------------
+.pos .modal-content,
+.pos .popup {
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(26, 19, 21, .18) !important;
+}
+.pos .modal-footer .btn,
+.pos .popup .button {
+    border-radius: $rs-radius-sm !important;
+}
+
+// ---- Floor plan (restaurant) -------------------------------------------
+.pos .floor-screen {
+    background: #FBF8F8 !important;
+
+    // Floor tabs: underline style instead of a solid black bar
+    .floor-selector {
+        background: #fff !important;
+        border-bottom: 1px solid $rs-line;
+    }
+    .button-floor {
+        background: #fff !important;
+        border: 0 !important;
+        border-bottom: 2px solid transparent !important;
+        color: $rs-muted !important;
+        font-size: 1rem;
+        font-weight: 500;
+
+        &:hover { color: $rs-ink !important; }
+        &.btn-primary {
+            color: $rs-ink !important;
+            font-weight: 600;
+            border-bottom-color: $rs-accent !important;
+        }
+    }
+    .button-add {
+        background: #fff !important;
+        border: 0 !important;
+        border-left: 1px solid $rs-line !important;
+        color: #3D3134 !important;
+    }
+
+    // Overrides the per-floor inline colour; tables keep their own colours
+    .floor-map {
+        background-color: #FBF8F8 !important;
+        background-image: radial-gradient(#E4DADC 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+    .table {
+        border-radius: 14px !important;
+        box-shadow: $rs-shadow;
+        .label { color: $rs-ink; }
+        &.selected { outline: 2px solid $rs-accent; outline-offset: 2px; }
+    }
+}
+
+// ---- Receipt screen -----------------------------------------------------
+.pos .receipt-screen {
+    background: #FBF8F8 !important;
+    .pos-receipt-container > div {
+        background: #fff;
+        border: 1px solid $rs-line;
+        border-radius: $rs-radius;
+        box-shadow: $rs-shadow-lg;
+    }
+}

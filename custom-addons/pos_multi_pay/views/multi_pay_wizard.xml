@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_multi_pay_wizard_form" model="ir.ui.view">
+        <field name="name">pos.multi.pay.wizard.form</field>
+        <field name="model">pos.multi.pay.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Pay several POS orders">
+                <group>
+                    <field name="order_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="amount_total" readonly="1"/>
+                    <field name="journal_id"/>
+                    <field name="ref"/>
+                </group>
+                <footer>
+                    <button name="action_pay" string="Validate payment" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

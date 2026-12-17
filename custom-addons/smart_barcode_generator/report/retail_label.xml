@@ -1,0 +1,51 @@
+<odoo>
+    <record id="paperformat_retail_label" model="report.paperformat">
+        <field name="name">Retail label 60 x 40 mm</field>
+        <field name="format">custom</field>
+        <field name="page_width">60</field>
+        <field name="page_height">40</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">1</field>
+        <field name="margin_bottom">1</field>
+        <field name="margin_left">1</field>
+        <field name="margin_right">1</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+    <record id="action_retail_label" model="ir.actions.report">
+        <field name="name">Retail Barcode Labels</field>
+        <field name="model">product.label.layout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">smart_barcode_generator.retail_label</field>
+        <field name="report_file">smart_barcode_generator.retail_label</field>
+        <field name="paperformat_id" ref="paperformat_retail_label"/>
+    </record>
+    <template id="retail_label">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <t t-set="products" t-value="wizard.product_ids or wizard.product_tmpl_ids.mapped('product_variant_ids')"/>
+                <t t-foreach="products" t-as="product">
+                    <t t-set="attrs" t-value="product.product_template_attribute_value_ids"/>
+                    <t t-set="sizes" t-value="attrs.filtered(lambda a: a.attribute_id.name.strip().lower() in ('size', 'sizes', 'সাইজ', 'আকার'))"/>
+                    <t t-set="colours" t-value="attrs.filtered(lambda a: a.attribute_id.name.strip().lower() in ('color', 'colour', 'colors', 'colours', 'রং', 'রঙ'))"/>
+                    <t t-foreach="range(wizard.custom_quantity)" t-as="copy_index">
+                        <div class="page" style="width:57mm; text-align:center; font-family:Arial,sans-serif; color:black; line-height:1.15; padding:0;">
+                            <div style="font-size:10pt;font-weight:bold; height:8mm; overflow:hidden;" t-esc="product.name"/>
+                            <div style="font-size:8pt; height:7mm; overflow:hidden;">
+                                Size: <span t-esc="', '.join(sizes.mapped('name')) or '-'"/>
+                                | Colour: <span t-esc="', '.join(colours.mapped('name')) or '-'"/>
+                                <div t-if="attrs - sizes - colours" t-esc="', '.join((attrs - sizes - colours).mapped('name'))"/>
+                            </div>
+                            <div style="font-size:13pt;font-weight:bold;height:6mm;">
+                                <span t-esc="product.currency_id.name"/> <span t-esc="'%.2f' % product.lst_price"/>
+                            </div>
+                            <div t-field="product.barcode" t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 500, 'height': 100, 'humanreadable': 0, 'img_style': 'width:51mm;height:10mm;'}"/>
+                            <div style="font-size:8pt;" t-esc="product.barcode"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

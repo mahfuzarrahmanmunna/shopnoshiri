@@ -1,0 +1,78 @@
+<odoo>
+    <!-- browser-tab icon of the back office: the shop's knot instead of the vendor's (the website has its own) -->
+    <template id="layout_icon" inherit_id="web.layout" priority="99">
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/shopnoshiri_suite/static/description/icon.png'</attribute>
+            <attribute name="type"></attribute>
+        </xpath>
+    </template>
+
+    <!-- home-screen icon on iPhone and iPad -->
+    <template id="bootstrap_icon" inherit_id="web.webclient_bootstrap" priority="99">
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute name="href">/shopnoshiri_debrand/static/img/icon-180.png</attribute>
+        </xpath>
+    </template>
+
+    <!-- "Powered by ..." on website and portal footers (the login page uses the website layout,
+         which website already gives its own footer) -->
+    <template id="no_brand_promotion" inherit_id="web.brand_promotion_message" priority="99">
+        <xpath expr="//t[@t-out]" position="replace"/>
+    </template>
+
+    <template id="portal_sidebar_no_promotion" inherit_id="portal.portal_record_sidebar" priority="99">
+        <xpath expr="//a[contains(@href, 'utm_medium=portal')]/.." position="replace"/>
+    </template>
+
+    <!-- full-page errors the server sends: headed "System Error", the detail underneath.
+         The 404 page ("We couldn't find the page") is left as it is: shoppers see it after a mistyped link. -->
+    <template id="http_error_system" inherit_id="http_routing.http_error" priority="99">
+        <xpath expr="//h1" position="replace">
+            <h1 class="container mt32">System Error</h1>
+            <p class="container"><t t-esc="status_code"/>: <t t-esc="status_message"/></p>
+        </xpath>
+    </template>
+
+    <template id="error_400_system" inherit_id="http_routing.400" priority="99">
+        <xpath expr="//h1" position="replace">
+            <h1 class="mt-5">System Error</h1>
+        </xpath>
+    </template>
+
+    <template id="error_403_system" inherit_id="http_routing.403" priority="99">
+        <xpath expr="//h1" position="replace">
+            <h1 class="mt-5">System Error</h1>
+        </xpath>
+    </template>
+
+    <template id="error_500_system" inherit_id="http_routing.500" priority="99">
+        <xpath expr="//title" position="replace">
+            <title>System Error</title>
+        </xpath>
+        <xpath expr="//div[@id='error_message']/h2" position="replace">
+            <h2 class="container mt32">System Error</h2>
+            <p class="container"><t t-esc="status_code"/>: <t t-esc="status_message"/></p>
+        </xpath>
+    </template>
+
+    <!-- "Powered by ..." at the foot of every email -->
+    <template id="email_no_promotion" inherit_id="mail.mail_notification_layout" priority="99">
+        <xpath expr="//a[contains(@href, 'utm_medium=email')]/.." position="replace">
+            <div style="color: #555555; font-size:11px;">
+                <span id="mail_unfollow">
+                    <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="email_light_no_promotion" inherit_id="mail.mail_notification_light" priority="99">
+        <xpath expr="//a[contains(@href, 'utm_medium=email')]/.." position="replace">
+            <td align="center" style="min-width: 590px;">
+                <span id="mail_unfollow">
+                    <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </td>
+        </xpath>
+    </template>
+</odoo>

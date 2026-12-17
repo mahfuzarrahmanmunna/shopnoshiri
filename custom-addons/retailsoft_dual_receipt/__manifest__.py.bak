@@ -1,0 +1,20 @@
+{
+    'name': 'RetailSoft Dual Receipt',
+    'version': '17.0.1.0.0',
+    'category': 'Point of Sale',
+    'summary': 'Short and Long POS Receipt Printing',
+    'depends': [
+        'point_of_sale',
+        'custom_receipts_for_pos',
+        'retailsoft_premium_pos_receipt',
+    ],
+    'assets': {
+        'point_of_sale._assets_pos': [
+            'retailsoft_dual_receipt/static/src/js/dual_receipt.js',
+            'retailsoft_dual_receipt/static/src/xml/receipt_screen.xml',
+        ],
+    },
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
+}

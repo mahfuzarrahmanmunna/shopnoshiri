@@ -1,0 +1,1 @@
+{'name': 'RetailSoft Dual Receipt', 'version': '17.0.1.0.0', 'category': 'Point of Sale', 'summary': 'Short and Long POS Receipt Printing', 'depends': ['point_of_sale', 'custom_receipts_for_pos', 'retailsoft_premium_pos_receipt'], 'assets': {}, 'installable': True, 'application': False, 'license': 'LGPL-3'}

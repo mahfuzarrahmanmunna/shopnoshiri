@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="point_of_sale.ActionpadWidget">
+        <t t-jquery=".pay-order-button" t-operation="replace">
+            <button class="pay validation pay-order-button btn-primary"
+                    t-attf-class="{{getMainButtonClasses()}}"
+                    t-att-class="{ 'with-more-button': props.onClickMore and ui.isSmall }"
+                    t-on-click="props.actionToTrigger ? this.props.actionToTrigger : () => pos.get_order().pay()">
+                <div class="pay-circle d-flex align-items-center justify-content-center py-2 mb-2">
+                    <i class="oi oi-chevron-right" role="img" aria-label="Pay" title="Pay" />
+                </div>
+                <t class="text-white" t-esc="props.actionName" />
+            </button>
+        </t>
+    </t>
+</templates>

@@ -1,0 +1,101 @@
+// ============================================================================
+// Shopnoshiri — sign-in page
+// Scoped to the login layout via .rs-login (added in login_templates.xml).
+// ============================================================================
+
+$rs-accent: #8E1529;
+
+body:has(.rs-login) {
+    background:
+        radial-gradient(1200px 600px at 100% -10%, rgba($rs-accent, .07), transparent 60%),
+        #FBF8F8 !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.rs-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+
+    .rs-login-card {
+        width: 100%;
+        max-width: 400px;
+        background: #fff;
+        border: 1px solid #E4DADC;
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(26, 19, 21, .04), 0 12px 32px rgba(26, 19, 21, .06);
+        padding: 36px 32px 28px;
+        position: relative;
+        overflow: hidden;
+
+        // Brand stripe echoing the logo: red, deep red, ink
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, #B82339 0 33.3%, #8E1529 33.3% 66.6%, #1A1315 66.6% 100%);
+        }
+    }
+
+    .rs-login-logo {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .rs-login-title {
+        margin: 28px 0 4px;
+        font-size: 1.35rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        color: #B82339;
+    }
+    .rs-login-sub {
+        color: #6B5E61;
+        font-size: .9rem;
+        margin-bottom: 24px;
+    }
+
+    label {
+        font-size: .8rem;
+        font-weight: 600;
+        color: #3D3134;
+    }
+    .form-control {
+        height: 42px;
+        border-radius: 8px;
+        border-color: #E4DADC;
+
+        &:focus {
+            border-color: $rs-accent;
+            box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+        }
+    }
+    .btn-primary {
+        height: 42px;
+        border-radius: 8px;
+        background: #B82339;
+        border-color: #B82339;
+        font-weight: 600;
+
+        &:hover { background: #8E1529; }
+    }
+    a { color: $rs-accent; }
+
+    .rs-login-foot {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #F7F2F3;
+        font-size: .78rem;
+        color: #A39497;
+        text-align: center;
+
+        a { color: #6B5E61; font-weight: 600; text-decoration: none; }
+        a:hover { color: $rs-accent; }
+    }
+}

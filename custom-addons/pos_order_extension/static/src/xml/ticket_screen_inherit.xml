@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+
+        <!-- Conditionally show Back button only for non-basic users -->
+        <xpath expr="//button[hasclass('discard')]" position="attributes">
+            <attribute name="t-if">!this.isBasicUser() &amp;&amp; !ui.isSmall</attribute>
+        </xpath>
+        <!-- Restrict switchPane button (navigation) for basic users in mobile -->
+        <xpath expr="//button[hasclass('review-button')]" position="attributes">
+            <attribute name="t-if">!this.isBasicUser()</attribute>
+        </xpath>
+
+        <!-- ===== MOBILE ===== -->
+        <xpath expr="//button[hasclass('load-order-button')]" position="attributes">
+            <attribute name="t-if">!this.isBasicUser()</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('load-order-button')]" position="before">
+            <button t-if="!this.isBasicUser()"
+                    class="btn-switchpane payment-order-button primary btn btn-primary rounded-0 fw-bolder py-3 w-50"
+                    t-on-click="() => this.onClickPayment(this._state.ui.selectedOrder)">
+                <span class="fs-1 d-block">Payment</span>
+            </button>
+            <button t-if="!this.isBasicUser()"
+                    class="btn-switchpane bill-order-button primary btn btn-primary rounded-0 fw-bolder py-3 w-50"
+                    t-on-click="() => this.onClickBill(this._state.ui.selectedOrder)">
+                <i class="fa fa-print me-1"></i><span>Bill</span>
+            </button>
+        </xpath>
+
+        <!-- ===== DESKTOP ===== -->
+        <xpath expr="//div[hasclass('pads')]//button[hasclass('load-order-button')]" position="before">
+            <button t-if="!this.isBasicUser()"
+                    class="button validation payment-order-button w-100 btn btn-lg btn-primary rounded-0 fw-bolder py-3"
+                    t-on-click="() => this.onClickPayment(this._state.ui.selectedOrder)">
+                <span class="fs-1 d-block">Payment</span>
+            </button>
+            <button t-if="!this.isBasicUser()"
+                    class="button validation bill-order-button w-100 btn btn-lg btn-warning rounded-0 fw-bolder py-3"
+                    t-on-click="() => this.onClickBill(this._state.ui.selectedOrder)">
+                <i class="fa fa-print me-1"></i><span>Bill</span>
+            </button>
+        </xpath>
+
+        <!-- row-click handlers – unchanged -->
+        <xpath expr="//div[hasclass('order-row')]" position="attributes">
+            <attribute name="t-on-dblclick">() => this.onDblClickOrder(order)</attribute>
+            <attribute name="t-on-click">() => this.onClickOrder(order)</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('mobileOrderList') and hasclass('order-row')]" position="attributes">
+            <attribute name="t-on-dblclick">() => this.onDblClickOrder(order)</attribute>
+            <attribute name="t-on-click">() => this.onClickOrder(order)</attribute>
+        </xpath>
+
+    </t>
+</templates>

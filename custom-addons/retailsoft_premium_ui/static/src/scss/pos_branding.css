@@ -1,0 +1,10 @@
+
+.pos .pos-logo,
+.pos-topheader .pos-logo {
+    width: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
+    margin: 0 12px !important;
+}
+

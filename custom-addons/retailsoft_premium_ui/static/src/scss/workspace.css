@@ -1,0 +1,67 @@
+/* Shared view layer. Native CSS, no Sass arithmetic. */
+.o_web_client {--rs-ink:#2A1F22;--rs-muted:#6B5E61;--rs-border:#E4DADC;--rs-accent:#B82339;--rs-paper:#fff;--rs-canvas:#F9F5F5;--rs-shadow:0 8px 28px rgba(42,31,34,.07);--o-brand-primary:#B82339;--o-brand-odoo:#2A1F22;color:var(--rs-ink);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative}
+.o_web_client.rs-signature{--rs-rail:232px;--rs-nav:56px}
+.o_web_client.rs-signature.rs-compact{--rs-rail:72px}
+.o_web_client.rs-signature .o_main_navbar{height:var(--rs-nav);min-height:var(--rs-nav);flex-shrink:0;position:relative;z-index:12;align-items:stretch}
+.o_web_client.rs-signature .rs-rail{top:var(--rs-nav);bottom:0;left:0;position:absolute;z-index:11;box-sizing:border-box}
+.o_web_client.rs-signature .o_action_manager{margin-left:var(--rs-rail);width:auto;min-width:0;flex:1 1 auto}
+.o_web_client .o_control_panel{padding:18px 24px!important;background:#fff;border-bottom:1px solid var(--rs-border);gap:10px;box-shadow:var(--rs-shadow)}
+.o_web_client .o_control_panel .breadcrumb,.o_web_client .o_control_panel .o_breadcrumb{font-size:17px;font-weight:650;color:var(--rs-ink)}
+.o_web_client .o_content{background:var(--rs-canvas)}
+.o_web_client .btn:not(.btn-link){border-radius:9px;min-height:32px;font-weight:600;transition:background-color .18s,box-shadow .18s,border-color .18s}
+.o_web_client .btn-primary,.o_web_client .btn-primary:focus{background:#B82339;border-color:#B82339;color:#fff}
+.o_web_client .btn-primary:hover{background:#8E1529;border-color:#8E1529;box-shadow:0 4px 12px #B8233933}
+.o_web_client .btn-secondary,.o_web_client .btn-light{background:#F7F2F3;border-color:#E4DADC;color:#3D3134}
+.o_web_client .o_searchview{background:white;border:1px solid #E4DADC;border-radius:10px;padding:4px 9px;min-height:36px}
+.o_web_client .o_searchview:focus-within{border-color:#B82339;box-shadow:0 0 0 3px #B823391a}
+.o_web_client .o_searchview_facet{border-radius:6px;overflow:hidden}
+.o_web_client .o_search_panel{background:white;border-right:1px solid var(--rs-border);padding:18px 12px!important}
+.o_web_client .o_search_panel_category_value,.o_web_client .o_search_panel_filter_value{border-radius:8px;margin:3px 0}
+.o_web_client .o_search_panel .active{background:#FBEFF1!important;color:#8E1529!important}
+.o_web_client .o_search_panel_section_header{color:#6B5E61;font-size:11px;letter-spacing:.07em}
+.o_web_client .o_list_renderer{background:white;border:1px solid var(--rs-border);border-radius:14px;margin:16px;box-shadow:var(--rs-shadow)}
+.o_web_client .o_list_table{margin-bottom:0;background:white;font-size:13px}
+.o_web_client .o_list_table thead th{background:#F5EEEF!important;color:#3D3134;border-color:#E4DADC;padding-top:13px;padding-bottom:13px;font-weight:650}
+.o_web_client .o_list_table tbody td{padding-top:10px;padding-bottom:10px;border-color:#F2EAEC;vertical-align:middle}
+.o_web_client .o_list_table tbody tr:hover>td{background:#FBEFF1}
+.o_web_client .o_list_table tfoot td{background:#F7F2F3;font-weight:700}
+.o_web_client .o_form_sheet_bg{background:var(--rs-canvas)!important;padding-top:16px;padding-bottom:20px}
+.o_web_client .o_form_sheet{border:1px solid var(--rs-border)!important;border-radius:18px;box-shadow:var(--rs-shadow);background:white}
+.o_web_client .o_form_statusbar{background:white;border-color:var(--rs-border);padding:8px 16px}
+.o_web_client .o_form_view .oe_title h1{font-weight:720;letter-spacing:-.035em;color:var(--rs-ink)}
+.o_web_client .o_form_view .o_group .o_form_label{color:#6B5E61;font-weight:600}
+.o_web_client .o_form_view .o_field_widget .o_input{border-color:#CFC3C6;border-radius:5px;padding:5px 7px}
+.o_web_client .o_input:focus{outline:none;border-color:#B82339!important;box-shadow:0 2px 0 #B82339}
+.o_web_client .o_notebook .nav-tabs{gap:6px;border-color:var(--rs-border)}
+.o_web_client .o_notebook .nav-link{border-radius:8px 8px 0 0;color:#6B5E61;font-weight:600}
+.o_web_client .o_notebook .nav-link.active{color:#B82339;border-bottom:3px solid #B82339}
+.o_web_client .o_stat_button{border-radius:9px;background:#FBF8F8;border-color:var(--rs-border)}
+.o_web_client .o_kanban_renderer{padding:16px;gap:12px}
+.o_web_client .o_kanban_record{background:white;border:1px solid var(--rs-border)!important;border-radius:15px!important;box-shadow:var(--rs-shadow);padding:15px!important;transition:border-color .2s,box-shadow .2s}
+.o_web_client .o_kanban_record:hover{border-color:#E08A98!important;box-shadow:0 12px 30px #2A1F2214}
+.o_web_client .o_kanban_record .o_kanban_record_title,.o_web_client .o_kanban_record strong{color:var(--rs-ink)}
+.o_web_client .o_kanban_group{background:#F5EEEF;border-radius:12px;padding:8px}
+.o_web_client .o_kanban_record .o_kanban_image img{border-radius:12px}
+.o_web_client .o_settings_container{background:var(--rs-canvas)}
+.o_web_client .o_settings_container .app_settings_block{padding:16px}
+.o_web_client .o_settings_container .o_setting_box{background:white;border:1px solid var(--rs-border);border-radius:12px;padding:16px;box-shadow:var(--rs-shadow)}
+.o_web_client .o_settings_container h2{color:var(--rs-ink);font-weight:700;background:transparent}
+.o_web_client .o_calendar_renderer,.o_web_client .o_graph_renderer,.o_web_client .o_pivot_renderer{background:white;border:1px solid var(--rs-border);border-radius:14px;margin:12px;padding:12px;box-shadow:var(--rs-shadow)}
+.o_web_client .fc .fc-col-header-cell,.o_web_client .o_pivot table th{background:#F5EEEF;color:#3D3134}
+.o_web_client .o-mail-Discuss,.o_web_client .o-mail-Chatter{background:white;color:var(--rs-ink)}
+.o_web_client .o-mail-DiscussSidebar{background:#F7F2F3;border-right:1px solid var(--rs-border)}
+.o_web_client .o-mail-DiscussSidebarChannel:hover{background:#FBEFF1}
+.o_web_client .dropdown-menu,.o_web_client .modal-content,.modal .modal-content{border:1px solid #E4DADC;border-radius:14px;box-shadow:0 16px 48px #2A1F2226}
+.o_web_client .dropdown-item{border-radius:6px}
+.o_web_client .dropdown-item:hover,.o_web_client .dropdown-item:focus{background:#FBEFF1;color:#8E1529}
+.modal .modal-header,.modal .modal-footer{border-color:#EDE3E5;padding:16px 20px}
+.modal .modal-title{font-weight:700;color:#2A1F22}
+.o_web_client .o_notification{border-radius:12px;box-shadow:var(--rs-shadow)}
+.o_web_client .o_loading_indicator{background:#B82339;color:white;border-radius:0 0 8px 8px}
+.o_web_client .o_view_controller{animation:rs-view-in .22s ease-out}
+@keyframes rs-view-in{from{opacity:.65}to{opacity:1}}
+.o_web_client.rs-dark{--rs-canvas:#E4DADC}
+@media(max-width:1000px){.o_web_client.rs-signature{--rs-rail:72px}.o_web_client .o_control_panel{padding:12px!important}.o_web_client .o_list_renderer{margin:8px}}
+@media(max-width:650px){.o_web_client.rs-signature .o_action_manager{margin-left:0}.o_web_client .o_kanban_renderer{padding:8px}.o_web_client .o_list_renderer{margin:0;border-radius:0}.o_web_client .o_form_sheet_bg{padding:0}}
+@media(prefers-reduced-motion:reduce){.o_web_client .o_view_controller{animation:none}.o_web_client .btn,.o_web_client .o_kanban_record{transition:none}}
+@media print{.rs-rail,.rs-launcher-button{display:none!important}.o_web_client.rs-signature .o_action_manager{margin-left:0!important}}

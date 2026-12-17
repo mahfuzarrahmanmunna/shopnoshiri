@@ -33,6 +33,40 @@ services:
       - ./custom-addons:/mnt/extra-addons
       - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
       - odoo_data:/var/lib/odoo
+      # brand logo in place of every vendor logo file (see custom-addons/shopnoshiri_debrand/static/brand).
+      # Each file twice: browsers get web files from /opt/odoo17/addons, the python code reads from dist-packages.
+      - ./custom-addons/shopnoshiri_debrand/static/brand/mail/odoobot.png:/usr/lib/python3/dist-packages/odoo/addons/mail/static/src/img/odoobot.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/mail/odoobot.png:/opt/odoo17/addons/mail/static/src/img/odoobot.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/mail/odoobot_transparent.png:/usr/lib/python3/dist-packages/odoo/addons/mail/static/src/img/odoobot_transparent.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/mail/odoobot_transparent.png:/opt/odoo17/addons/mail/static/src/img/odoobot_transparent.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/point_of_sale/favicon.ico:/usr/lib/python3/dist-packages/odoo/addons/point_of_sale/static/src/img/favicon.ico:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/point_of_sale/favicon.ico:/opt/odoo17/addons/point_of_sale/static/src/img/favicon.ico:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/favicon.ico:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/favicon.ico:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/favicon.ico:/opt/odoo17/addons/web/static/img/favicon.ico:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/logo.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo.png:/opt/odoo17/addons/web/static/img/logo.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo2.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/logo2.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo2.png:/opt/odoo17/addons/web/static/img/logo2.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo_inverse_white_206px.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/logo_inverse_white_206px.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/logo_inverse_white_206px.png:/opt/odoo17/addons/web/static/img/logo_inverse_white_206px.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/nologo.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/nologo.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/nologo.png:/opt/odoo17/addons/web/static/img/nologo.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-192x192.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo-icon-192x192.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-192x192.png:/opt/odoo17/addons/web/static/img/odoo-icon-192x192.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-512x512.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo-icon-512x512.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-512x512.png:/opt/odoo17/addons/web/static/img/odoo-icon-512x512.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-ios.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo-icon-ios.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon-ios.png:/opt/odoo17/addons/web/static/img/odoo-icon-ios.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon.svg:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo-icon.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo-icon.svg:/opt/odoo17/addons/web/static/img/odoo-icon.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo.svg:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo_logo.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo.svg:/opt/odoo17/addons/web/static/img/odoo_logo.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo_dark.svg:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo_logo_dark.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo_dark.svg:/opt/odoo17/addons/web/static/img/odoo_logo_dark.svg:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo_tiny.png:/usr/lib/python3/dist-packages/odoo/addons/web/static/img/odoo_logo_tiny.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web/odoo_logo_tiny.png:/opt/odoo17/addons/web/static/img/odoo_logo_tiny.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web_editor/odoobot_transparent.png:/usr/lib/python3/dist-packages/odoo/addons/web_editor/static/src/img/odoobot_transparent.png:ro
+      - ./custom-addons/shopnoshiri_debrand/static/brand/web_editor/odoobot_transparent.png:/opt/odoo17/addons/web_editor/static/src/img/odoobot_transparent.png:ro
 
 volumes:
   postgres_data:

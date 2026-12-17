@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="session_profit_summary"
+              inherit_id="point_of_sale.report_saledetails"
+              priority="90">
+
+        <xpath expr="//t[@id='closing_session']"
+               position="before">
+
+            <div id="rs_session_profit"
+                 t-if="rs_show_profit"
+                 style="margin-top:18px;break-inside:avoid;">
+
+                <h4>RetailSoft - Gross Profit Summary</h4>
+
+                <table class="table table-sm"
+                       style="width:100%;font-size:12px;">
+
+                    <tbody>
+                        <tr>
+                            <td>Merchandise Net Sales</td>
+                            <td class="text-end">
+                                <span t-out="rs_net_sales"
+                                      t-options="{'widget':'float','precision':2}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Stored-value Issuance</td>
+                            <td class="text-end">
+                                <span t-out="rs_stored_value"
+                                      t-options="{'widget':'float','precision':2}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Stored-value Redemption Lines</td>
+                            <td class="text-end">
+                                <span t-out="rs_redemption"
+                                      t-options="{'widget':'float','precision':2}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Known Historical COGS</td>
+                            <td class="text-end">
+                                <span t-out="rs_cogs"
+                                      t-options="{'widget':'float','precision':2}"/>
+                            </td>
+                        </tr>
+
+                        <tr style="font-weight:bold;">
+                            <td>Expected Gross Profit / Loss</td>
+                            <td class="text-end">
+                                <t t-if="rs_profit_complete">
+                                    <span t-out="rs_gross_profit"
+                                          t-options="{'widget':'float','precision':2}"/>
+                                </t>
+                                <t t-else="">Incomplete</t>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Profit Margin</td>
+                            <td class="text-end">
+                                <t t-if="rs_profit_complete and rs_net_sales &gt; 0">
+                                    <span t-out="rs_margin"
+                                          t-options="{'widget':'float','precision':2}"/>%
+                                </t>
+                                <t t-else="">N/A</t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p t-if="rs_missing_cost"
+                   style="color:#a16207;font-size:11px;">
+                    Warning: Missing or zero historical cost
+                    in <span t-out="rs_missing_cost"/> line(s).
+                </p>
+
+                <p style="font-size:10px;">
+                    Amounts are in company currency.
+                    Gross profit excludes operating expenses.
+                </p>
+
+            </div>
+
+        </xpath>
+    </template>
+</odoo>

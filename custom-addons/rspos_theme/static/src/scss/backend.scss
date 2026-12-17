@@ -1,0 +1,177 @@
+// ============================================================================
+// Shopnoshiri — backend refinements
+// Tokens already recolour most of the UI; this file only adjusts shape,
+// spacing and a handful of components.
+// ============================================================================
+
+$rs-radius: 10px;
+$rs-radius-sm: 6px;
+$rs-shadow: 0 1px 2px rgba(26, 19, 21, .04), 0 1px 3px rgba(26, 19, 21, .06);
+$rs-shadow-lg: 0 8px 24px rgba(26, 19, 21, .08);
+
+body.o_web_client {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+}
+
+// ---- Top bar -------------------------------------------------------------
+.o_main_navbar {
+    box-shadow: none;
+
+    .o_menu_brand {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: $o-gray-900;
+    }
+    .o_menu_sections .o_nav_entry,
+    .o_menu_sections .dropdown-toggle {
+        border-radius: $rs-radius-sm;
+        margin: 6px 1px;
+        height: calc(100% - 12px);
+    }
+    .o_menu_sections .show > .dropdown-toggle,
+    .o_menu_sections .o_nav_entry.active {
+        background: $o-gray-100;
+        color: $o-gray-900;
+    }
+}
+
+// ---- Control panel -------------------------------------------------------
+.o_control_panel {
+    border-bottom: 1px solid $o-gray-200;
+    background: #fff;
+
+    .o_breadcrumb .active,
+    .o_last_breadcrumb_item {
+        font-weight: 600;
+        color: $o-gray-900;
+    }
+}
+
+.o_searchview {
+    border-radius: $rs-radius-sm;
+    border-color: $o-gray-200;
+
+    &:focus-within {
+        border-color: $rs-accent;
+        box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+    }
+}
+
+// ---- Buttons -------------------------------------------------------------
+.o_web_client .btn {
+    border-radius: $rs-radius-sm;
+    font-weight: 500;
+}
+.o_web_client .btn-primary {
+    box-shadow: $rs-shadow;
+    &:hover, &:focus { background: #8E1529; border-color: #8E1529; }
+}
+.o_web_client .btn-secondary {
+    background: #fff;
+    border-color: $o-gray-200;
+    color: $o-gray-800;
+    &:hover { background: $o-gray-100; border-color: $o-gray-300; }
+}
+.o_web_client .btn:focus-visible,
+.o_web_client .form-control:focus,
+.o_web_client .o_input:focus {
+    box-shadow: 0 0 0 3px rgba($rs-accent, .18);
+    border-color: $rs-accent;
+}
+
+// ---- Forms ---------------------------------------------------------------
+.o_form_view .o_form_sheet_bg {
+    background: $o-main-bg-color;
+}
+.o_form_view .o_form_sheet {
+    border: 1px solid $o-gray-200;
+    border-radius: $rs-radius;
+    box-shadow: $rs-shadow;
+}
+.o_form_view .o_form_statusbar .o_arrow_button.o_arrow_button_current {
+    color: $rs-accent !important;
+}
+
+// ---- Lists ---------------------------------------------------------------
+.o_list_renderer .o_list_table {
+    thead th {
+        background: $o-gray-100;
+        color: $o-gray-600;
+        font-weight: 600;
+        font-size: .78rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        border-bottom: 1px solid $o-gray-200;
+    }
+    tbody tr.o_data_row:hover > td {
+        background: #FBF8F8;
+    }
+}
+
+// ---- Kanban ------------------------------------------------------------
+// Plain kanban views get a card treatment; dashboards (POS, Invoicing...)
+// already draw their own card, so only their radius/hover is refined.
+.o_kanban_renderer:not(.o_kanban_dashboard) .o_kanban_record:not(.o_kanban_ghost) {
+    border: 1px solid $o-gray-200;
+    border-radius: $rs-radius;
+    box-shadow: none;
+    transition: box-shadow .15s ease, border-color .15s ease;
+
+    &:hover {
+        border-color: $o-gray-300;
+        box-shadow: $rs-shadow-lg;
+    }
+}
+.o_kanban_dashboard .o_kanban_record:not(.o_kanban_ghost) {
+    border-radius: $rs-radius;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+
+    &:hover { box-shadow: $rs-shadow-lg; }
+}
+.o_kanban_ghost {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.o_pos_kanban .o_kanban_record {
+    .o_kanban_card_header_title .o_primary {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: $o-gray-900;
+    }
+    .btn-primary {
+        background: $rs-accent;
+        border-color: $rs-accent;
+        &:hover { background: darken($rs-accent, 6%); border-color: darken($rs-accent, 6%); }
+    }
+}
+
+// ---- Dropdowns, dialogs, badges -----------------------------------------
+.o_web_client .dropdown-menu {
+    border: 1px solid $o-gray-200;
+    border-radius: $rs-radius;
+    box-shadow: $rs-shadow-lg;
+    padding: 4px;
+
+    .dropdown-item { border-radius: $rs-radius-sm; }
+}
+.modal-content {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(26, 19, 21, .18);
+}
+.o_web_client .badge.rounded-pill,
+.o_web_client .o_tag {
+    font-weight: 500;
+}
+
+// Calm the scrollbars
+.o_web_client ::-webkit-scrollbar { width: 10px; height: 10px; }
+.o_web_client ::-webkit-scrollbar-thumb {
+    background: $o-gray-300;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}

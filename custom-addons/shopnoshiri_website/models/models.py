@@ -43,6 +43,11 @@ class Website(models.Model):
     def _sn_money(self, amount):
         return '%s %s' % (self.currency_id.symbol, '{:,.0f}'.format(amount))
 
+    def _sn_digits(self, text):
+        """Numbers in Bangla digits on the Bangla site, as they are otherwise."""
+        text = str(text)
+        return text.translate(str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')) if (self.env.lang or '').startswith('bn') else text
+
     def _sn_price(self, product):
         return self._sn_money(product._get_combination_info().get('price', 0))
 
@@ -58,15 +63,26 @@ class Website(models.Model):
         return lines.value_ids.sorted(lambda v: (v.sequence, v.id))
 
     def _sn_home(self):
-        collections, picks, details = [], [], []
+        collections, picks, details, pick_cats = [], [], [], {}
         for fabric in self._sn_categories():
             for c in self._sn_categories(fabric) or fabric:
                 items = self._sn_products([('public_categ_ids', 'child_of', c.id)])
                 collections.append({'cat': c, 'lead': items[0], 'count': len(items), 'price': min(p._get_combination_info().get('price', 0) for p in items)})
                 picks += items[1:2]
+                if len(items) > 1:
+                    pick_cats[items[1].id] = c
                 details += items[2:3]
         collections.sort(key=lambda x: -x['price'])
-        return {'collections': collections, 'picks': picks[:8], 'details': [p for p in details if p.product_template_image_ids],
+        # shop by colour: each colour in use, how many sarees have it and one of them to show
+        everything = self._sn_products()
+        colours = []
+        for value in self._sn_colours():
+            having = everything.filtered(lambda p: value in p.sudo().attribute_line_ids.value_ids)
+            if having:
+                colours.append({'value': value, 'count': len(having), 'lead': having[len(having) // 2]})
+        return {'collections': collections, 'picks': picks[:8], 'pick_cats': pick_cats, 'details': [p for p in details if p.product_template_image_ids],
+                'colours': colours, 'total': len(everything),
+                'methods': self.env['payment.provider'].sudo().search([('state', '=', 'enabled'), ('is_published', '=', True)]),
                 'dhaka': self._sn_carrier('dhaka'), 'outside': self._sn_carrier('outside')}
 
 

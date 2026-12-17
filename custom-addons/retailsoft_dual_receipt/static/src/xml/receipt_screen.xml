@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retailsoft_dual_receipt.ReceiptScreen"
+       t-inherit="point_of_sale.ReceiptScreen"
+       t-inherit-mode="extension">
+
+        <xpath expr="//button[@t-on-click='printReceipt']"
+               position="before">
+
+            <button class="button btn btn-lg btn-primary w-100 py-3 mb-2"
+                    t-on-click="printShortReceipt">
+                <i class="fa fa-print me-2"/>
+                Print Short Receipt
+            </button>
+
+        </xpath>
+
+        <xpath expr="//button[@t-on-click='printReceipt']"
+               position="replace">
+
+            <button class="button print btn btn-lg btn-secondary w-100 py-3"
+                    t-on-click="printReceipt">
+                <i class="fa fa-print ms-2"
+                   t-ref="order-print-receipt-button"/>
+                Print Long Receipt
+            </button>
+
+        </xpath>
+
+    </t>
+
+</templates>

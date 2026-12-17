@@ -1,0 +1,281 @@
+// ============================================================================
+// Shopnoshiri: workspace sidebar + launcher
+// The sidebar is fixed; the page is shifted with body padding so Odoo's own
+// layout rules for the navbar and action manager stay untouched.
+// ============================================================================
+
+$sd-rail-w: 236px;
+$sd-rail-w-compact: 68px;
+
+body.sd-rail-on { padding-left: $sd-rail-w; }
+body.sd-rail-on.sd-rail-compact { padding-left: $sd-rail-w-compact; }
+
+// The sidebar replaces the navbar's app-grid dropdown on desktop
+body.sd-rail-on .o_main_navbar .o_navbar_apps_menu { display: none; }
+body.sd-rail-on .o_main_navbar .o_menu_brand { padding-left: 20px; }
+
+.sd-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: $sd-rail-w;
+    z-index: $zindex-fixed - 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 10px 10px;
+    background: #fff;
+    border-right: 1px solid $o-gray-200;
+    transition: width .18s ease;
+
+    &.sd-compact { width: $sd-rail-w-compact; }
+
+    // Brand block: same height as the top bar so the two read as one shell
+    .sd-brand {
+        height: $o-navbar-height;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        padding: 0 4px;
+        margin: 0 -10px 8px;
+        padding-left: 14px;
+        border-bottom: 1px solid $o-gray-200;
+        position: relative;
+
+        // Brand stripe echoing the logo
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: linear-gradient(90deg, $rs-ink 0 50%, $rs-accent 50% 80%, $o-gray-900 80% 100%);
+        }
+    }
+    .sd-brand-wordmark { height: 32px; width: auto; max-width: 205px; object-fit: contain; }
+    .sd-brand-icon     { height: 34px; width: 34px; margin-left: -4px; }
+
+    .sd-section {
+        margin: 14px 10px 6px;
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: $o-gray-400;
+    }
+
+    .sd-apps {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: 0 -4px;
+        padding: 0 4px;
+    }
+
+    .sd-app, .sd-workspace, .sd-collapse {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 38px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: $o-gray-700;
+        font-size: .875rem;
+        font-weight: 500;
+        text-align: left;
+        white-space: nowrap;
+        position: relative;
+        transition: background-color .12s ease, color .12s ease;
+
+        &:hover { background: $o-gray-100; color: $o-gray-900; }
+        &:focus-visible { outline: 2px solid rgba($rs-accent, .5); outline-offset: 1px; }
+    }
+
+    .sd-app.sd-active {
+        background: #FBEFF1;
+        color: $rs-ink;
+        font-weight: 600;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: $rs-accent;
+        }
+        .sd-icon { color: $rs-accent; background: #fff; box-shadow: 0 0 0 1px #F5DCE1; }
+    }
+
+    .sd-workspace {
+        background: $rs-ink;
+        color: #fff;
+        font-weight: 600;
+        &:hover { background: darken($rs-ink, 5%); color: #fff; }
+        .sd-icon { background: rgba(255, 255, 255, .12); color: #fff; }
+    }
+
+    .sd-collapse {
+        margin-top: 6px;
+        color: $o-gray-500;
+        border-top: 1px solid $o-gray-100;
+        border-radius: 0 0 9px 9px;
+        padding-top: 8px;
+    }
+
+    .sd-label { overflow: hidden; text-overflow: ellipsis; }
+
+    &.sd-compact {
+        padding: 0 10px 10px;
+
+        .sd-label { display: none; }
+        .sd-app, .sd-workspace, .sd-collapse { justify-content: center; padding: 4px; }
+        .sd-brand { justify-content: center; padding-left: 0; }
+    }
+}
+
+.sd-icon {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: $o-gray-100;
+    color: $o-gray-600;
+
+    svg { width: 18px; height: 18px; }
+}
+
+// ---- Workspace launcher --------------------------------------------------
+.sd-launcher-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $zindex-modal;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vh 16px 16px;
+    background: rgba(26, 19, 21, .32);
+    backdrop-filter: blur(3px);
+    animation: sd-fade .14s ease-out;
+}
+
+.sd-launcher {
+    width: 760px;
+    max-width: 100%;
+    max-height: 80vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(26, 19, 21, .22);
+    padding: 24px;
+    position: relative;
+    animation: sd-rise .18s cubic-bezier(.2, .8, .2, 1);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        border-radius: 18px 18px 0 0;
+        background: linear-gradient(90deg, $rs-ink 0 50%, $rs-accent 50% 80%, $o-gray-900 80% 100%);
+    }
+
+    .sd-launcher-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+
+        h2 {
+            margin: 2px 0 2px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: $rs-ink;
+        }
+    }
+    .sd-eyebrow {
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: $rs-accent;
+    }
+    .sd-launcher-sub { font-size: .82rem; color: $o-gray-500; }
+
+    .sd-close {
+        border: 0;
+        background: $o-gray-100;
+        color: $o-gray-600;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        line-height: 1;
+        &:hover { background: $o-gray-200; color: $o-gray-900; }
+    }
+
+    .sd-search {
+        height: 44px;
+        border-radius: 10px;
+        border-color: $o-gray-200;
+        margin-bottom: 18px;
+    }
+
+    .sd-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .sd-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid $o-gray-200;
+        border-radius: 12px;
+        background: #fff;
+        text-align: left;
+        color: $o-gray-800;
+        transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease;
+
+        strong { font-size: .9rem; font-weight: 600; }
+        .sd-icon { width: 36px; height: 36px; border-radius: 10px; }
+        .sd-icon svg { width: 20px; height: 20px; }
+
+        &:hover, &:focus-visible {
+            border-color: $rs-accent;
+            box-shadow: 0 8px 20px rgba(26, 19, 21, .08);
+            transform: translateY(-1px);
+            .sd-icon { background: #FBEFF1; color: $rs-accent; }
+        }
+    }
+    .sd-empty { color: $o-gray-500; grid-column: 1 / -1; margin: 8px 0; }
+}
+
+@keyframes sd-fade { from { opacity: 0; } }
+@keyframes sd-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sd-launcher-backdrop, .sd-launcher { animation: none; }
+}
+
+// Phones / small tablets: Odoo's own app menu is the better pattern
+@include media-breakpoint-down(lg) {
+    .sd-rail { display: none; }
+    body.sd-rail-on, body.sd-rail-on.sd-rail-compact { padding-left: 0; }
+    body.sd-rail-on .o_main_navbar .o_navbar_apps_menu { display: block; }
+    body.sd-rail-on .o_main_navbar .o_menu_brand { padding-left: 0; }
+}

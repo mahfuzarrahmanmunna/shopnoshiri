@@ -17,14 +17,38 @@
       </div>
     </section>
 
-    <section class="sn-picks o_not_editable" t-if="picks">
-      <div class="sn-row"><h2 class="sn-h">Sarees of the moment</h2><a class="sn-link" href="/shop">All sarees</a></div>
-      <div class="sn-grid"><t t-foreach="picks" t-as="p"><t t-call="shopnoshiri_website.card"/></t></div>
+    <!-- sarees of the moment: one from each collection, set out as a stairway that climbs to the right -->
+    <section class="sn-picks o_not_editable" t-if="picks" data-reveal="">
+      <div class="sn-row"><div><p class="sn-eyebrow">One from every collection</p><h2 class="sn-h">Sarees of the moment</h2></div><a class="sn-link" href="/shop">All sarees</a></div>
+      <ol class="sn-stairs">
+        <li t-foreach="picks" t-as="p" t-attf-style="--i:#{p_index}">
+          <a class="sn-pick" t-att-href="p.website_url">
+            <span class="sn-pick-img">
+              <img t-att-src="website.image_url(p,'image_1024')" t-att-alt="p.name" loading="lazy" width="576" height="768"/>
+              <i class="sn-pick-no" aria-hidden="true" t-out="website._sn_digits('%02d' % (p_index + 1))"/>
+            </span>
+            <span class="sn-pick-cat" t-out="pick_cats[p.id].name if p.id in pick_cats else ''"/>
+            <b class="sn-pick-name" t-out="p.name"/>
+            <span class="sn-pick-foot"><span class="sn-pick-price" t-out="website._sn_price(p)"/><span class="sn-pick-go">View<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
+          </a>
+        </li>
+      </ol>
     </section>
 
     <section class="sn-prices o_not_editable" t-if="collections">
       <h2 class="sn-h">Cloth, craft and&#160;price</h2>
       <ul><li t-foreach="collections" t-as="c"><a t-attf-href="/shop/category/#{slug(c['cat'])}"><b t-out="c['cat'].name"/><span t-out="c['cat'].sn_note"/><i><t t-out="c['count']"/> pcs</i><em t-out="website._sn_money(c['price'])"/></a></li></ul>
+    </section>
+
+    <!-- how buying works, laid out as steps that climb -->
+    <section class="sn-steps o_not_editable" data-reveal="">
+      <h2 class="sn-h">Four steps, one saree</h2>
+      <ol>
+        <li style="--i:0"><b class="sn-step-n">1</b><h3>Choose</h3><p>Browse the collections and save the ones you love.</p><p class="sn-step-fact"><t t-out="total"/> <span>sarees</span> · <t t-out="len(collections)"/> <span>collections</span></p></li>
+        <li style="--i:1"><b class="sn-step-n">2</b><h3>Order</h3><p>Add it to your bag and place the order right here.</p><p class="sn-step-fact" t-if="website._sn_messenger()"><a class="sn-link" t-att-href="website._sn_messenger()" target="_blank" rel="noopener">Or message our page</a></p></li>
+        <li style="--i:2"><b class="sn-step-n">3</b><h3>Pay</h3><p>No card needed.</p><p class="sn-step-fact" t-if="methods" t-out="', '.join(methods.mapped('name'))"/></li>
+        <li style="--i:3"><b class="sn-step-n">4</b><h3>Wear it</h3><p>We deliver all over Bangladesh.</p><p class="sn-step-fact" t-if="website.sn_return_days"><t t-out="website.sn_return_days"/> <span>days to return</span></p></li>
+      </ol>
     </section>
 
     <section class="sn-close o_not_editable" t-if="details">
@@ -33,6 +57,17 @@
       <canvas class="sn-cloth" aria-hidden="true"/>
       <a class="sn-cap out" href="#" tabindex="-1" aria-hidden="true"><b/><em/></a>
       <div class="sn-strip" role="group" aria-label="Close-up pictures"><a t-foreach="details" t-as="p" t-att-href="p.website_url" t-att-data-price="website._sn_price(p)"><img t-att-src="website.image_url(p.product_template_image_ids[0],'image_1024')" t-att-alt="p.name" width="400" height="640" loading="lazy"/><span t-out="p.name"/></a></div>
+    </section>
+
+    <!-- shop by colour: one saree per colour; pointing at one widens it -->
+    <section class="sn-hues o_not_editable" t-if="len(colours) &gt; 1" data-reveal="">
+      <div class="sn-row"><h2 class="sn-h">Find your colour</h2><a class="sn-link" href="/shop">All sarees</a></div>
+      <div class="sn-hue-row">
+        <a t-foreach="colours" t-as="h" class="sn-hue" t-att-href="'/shop?attrib=%s-%s' % (h['value'].attribute_id.id, h['value'].id)" rel="nofollow" t-attf-style="--hue:#{h['value'].html_color}; --i:#{h_index}">
+          <img t-att-src="website.image_url(h['lead'],'image_1024')" alt="" width="576" height="1024" loading="lazy" draggable="false"/>
+          <span class="sn-hue-tag"><i/><b t-out="h['value'].name"/><em><t t-out="h['count']"/> pcs</em></span>
+        </a>
+      </div>
     </section>
 
     <section class="sn-order o_not_editable">

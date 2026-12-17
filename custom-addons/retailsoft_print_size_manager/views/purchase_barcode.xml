@@ -1,0 +1,62 @@
+
+<odoo>
+
+    <record id="view_purchase_order_barcode_button"
+            model="ir.ui.view">
+
+        <field name="name">
+            purchase.order.barcode.quantity
+        </field>
+
+        <field name="model">purchase.order</field>
+
+        <field name="inherit_id"
+               ref="purchase.purchase_order_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//form/header" position="inside">
+
+                <button
+                    name="action_print_purchase_barcodes"
+                    type="object"
+                    string="Print Purchase Barcodes"
+                    invisible="state == 'cancel'"
+                    groups="purchase.group_purchase_user"
+                />
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+    <record id="action_purchase_barcode_labels"
+            model="ir.actions.server">
+
+        <field name="name">
+            Purchase Quantity Barcode Labels
+        </field>
+
+        <field name="model_id"
+               ref="purchase.model_purchase_order"/>
+
+        <field name="binding_model_id"
+               ref="purchase.model_purchase_order"/>
+
+        <field name="binding_type">report</field>
+
+        <field name="binding_view_types">list,form</field>
+
+        <field name="groups_id"
+               eval="[(4, ref('purchase.group_purchase_user'))]"/>
+
+        <field name="state">code</field>
+
+        <field name="code">
+action = records.action_print_purchase_barcodes()
+        </field>
+
+    </record>
+
+</odoo>

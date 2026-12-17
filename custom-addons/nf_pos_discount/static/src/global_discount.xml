@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="nf_pos_discount.GlobalDiscountPopup">
+        <div class="popup">
+            <div class="modal-header">
+                <h4>Global Discount</h4>
+            </div>
+            <main class="modal-body text-start p-4">
+                <label class="form-label">
+                    Discount Type
+                </label>
+                <select class="form-select mb-3"
+                        t-model="state.mode">
+                    <option value="percentage">
+                        Percentage (%)
+                    </option>
+                    <option value="fixed">
+                        Fixed Amount
+                    </option>
+                </select>
+
+                <label class="form-label">
+                    Discount Value
+                </label>
+                <input type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control"
+                       t-model="state.value"/>
+
+                <div class="mt-3">
+                    Order Total:
+                    <strong t-esc="props.base.toFixed(2)"/>
+                </div>
+
+                <div class="text-success mt-2">
+                    Discount:
+                    <strong t-esc="discountAmount.toFixed(2)"/>
+                </div>
+
+                <div class="mt-2">
+                    Net Payable:
+                    <strong t-esc="(props.base-discountAmount).toFixed(2)"/>
+                </div>
+            </main>
+
+            <footer class="modal-footer">
+                <button class="btn btn-secondary"
+                        t-on-click="cancel">
+                    Cancel
+                </button>
+                <button class="btn btn-danger"
+                        t-on-click="removeDiscount">
+                    Remove Discount
+                </button>
+                <button class="btn btn-primary"
+                        t-on-click="confirm">
+                    Apply Discount
+                </button>
+            </footer>
+        </div>
+    </t>
+</templates>

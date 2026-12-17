@@ -1,0 +1,24 @@
+<odoo>
+  <record id="point_ledger_company_rule" model="ir.rule">
+    <field name="name">Loyalty point ledger company isolation</field>
+    <field name="model_id" ref="model_loyalty_point_ledger"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="point_ledger_tree" model="ir.ui.view">
+    <field name="name">loyalty.point.ledger.tree</field>
+    <field name="model">loyalty.point.ledger</field>
+    <field name="arch" type="xml">
+      <tree create="0" edit="0" delete="0" decoration-danger="event_type == 'expire'" decoration-warning="event_type == 'refund'">
+        <field name="earned_at"/><field name="reference"/><field name="partner_id"/>
+        <field name="event_type"/><field name="points"/><field name="remaining_points"/>
+        <field name="expiry_date"/><field name="source_model"/><field name="company_id"/>
+      </tree>
+    </field>
+  </record>
+  <record id="point_ledger_action" model="ir.actions.act_window">
+    <field name="name">Point Transaction Ledger</field>
+    <field name="res_model">loyalty.point.ledger</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="loyalty_point_ledger_menu" name="Point Transaction Ledger" parent="loyalty_root" action="point_ledger_action" sequence="40"/>
+</odoo>

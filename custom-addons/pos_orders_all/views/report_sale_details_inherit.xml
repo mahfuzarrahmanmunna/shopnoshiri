@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saledetails_inherit" inherit_id="point_of_sale.report_saledetails">
+            <xpath expr="//div[@id='discounts']" position="after">
+                <div id="due_amount" style="break-inside: avoid;">
+                    <h5>Due Amount:</h5>
+                    <div class="row">
+                        <div class="col-12">
+                            <strong>Due Amount</strong>:
+                            <span t-if="currency['position']">
+                                <span t-out="due_amount" t-options="{'widget': 'float', 'precision': currency['precision']}">0.00</span>
+                                <span t-out='currency["symbol"]'>$</span>
+                            </span>
+                            <span t-else="">
+                                <span t-out='currency["symbol"]'>$</span>
+                                <span t-out="due_amount" t-options="{'widget': 'float', 'precision': currency['precision']}">0.00</span>
+                            </span>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

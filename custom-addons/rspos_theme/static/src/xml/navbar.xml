@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- POS top bar: Shopnoshiri wordmark + register name.
+         Keeps the debug-widget toggle on click. -->
+    <t t-name="rspos_theme.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-logo')]" position="replace">
+            <div class="rs-pos-mark ms-3 me-auto align-self-center" t-on-click="() => debug.toggleWidget()">
+                <img class="rs-pos-logo" src="/rspos_theme/static/src/img/logo_wordmark.png" alt="Shopnoshiri"/>
+                <span class="rs-pos-mark-sub" t-esc="pos.config.name"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

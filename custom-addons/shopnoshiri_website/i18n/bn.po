@@ -368,3 +368,91 @@ msgstr "পরের শাড়ি"
 #: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
 msgid "Pause the movement"
 msgstr "নড়াচড়া থামান"
+
+
+
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Four steps, one saree"
+msgstr "চার ধাপে একটি শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Browse the collections and save the ones you love."
+msgstr "কালেকশনগুলো দেখুন, পছন্দেরগুলো সেভ করে রাখুন।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "sarees"
+msgstr "শাড়ি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "collections"
+msgstr "কালেকশন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Order"
+msgstr "অর্ডার করুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Add it to your bag and place the order right here."
+msgstr "ব্যাগে যোগ করে এখানেই অর্ডার করুন।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Or message our page"
+msgstr "অথবা আমাদের পেজে মেসেজ দিন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Pay"
+msgstr "পেমেন্ট"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "No card needed."
+msgstr "কার্ড লাগবে না।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Wear it"
+msgstr "পরে ফেলুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "We deliver all over Bangladesh."
+msgstr "আমরা সারা বাংলাদেশে ডেলিভারি দিই।"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "days to return"
+msgstr "দিনের মধ্যে রিটার্ন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "Find your colour"
+msgstr "আপনার রং খুঁজুন"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.footer
+msgid "Developed by"
+msgstr "ডেভেলপ করেছে"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "One from every collection"
+msgstr "প্রতিটি কালেকশন থেকে একটি"
+
+#. module: shopnoshiri_website
+#: model_terms:ir.ui.view,arch_db:shopnoshiri_website.home
+msgid "View"
+msgstr "দেখুন"

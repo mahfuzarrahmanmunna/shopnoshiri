@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retailsoft_daily_report,RetailSoft Daily Report,model_retailsoft_daily_business_report,account.group_account_manager,1,1,1,1

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension" owl="1">
+        <!-- Add 'Select' column to header row (desktop) only for advanced users -->
+        <xpath expr="//div[hasclass('header-row')]/div[1]" position="before">
+            <div class="col very-narrow p-2" t-if="!isBasicUser()">
+                Select
+            </div>
+        </xpath>
+
+        <!-- Add checkbox to each order row (desktop) only for advanced users -->
+        <xpath expr="//div[hasclass('order-row')]/div[1]" position="before">
+            <div class="col very-narrow p-2" t-if="!isBasicUser() and !order.locked">
+                <input type="checkbox" t-att-checked="isOrderSelected(order)" t-on-change="() => toggleSelectOrder(order)" />
+            </div>
+            <div class="col very-narrow p-2" t-if="isBasicUser() or order.locked"></div> <!-- Spacer for basic users or locked orders -->
+        </xpath>
+
+        <!-- Add checkbox for mobile view only for advanced users -->
+        <xpath expr="//div[hasclass('mobileOrderList')]/div[1]" position="before">
+            <div class="col p-2" t-if="!isBasicUser() and !order.locked">
+                <input type="checkbox" t-att-checked="isOrderSelected(order)" t-on-change="() => toggleSelectOrder(order)" />
+            </div>
+        </xpath>
+
+        <!-- Add 'Merge and Pay Selected' button to controls only for advanced users -->
+        <xpath expr="//div[hasclass('controls')]" position="inside">
+            <button class="btn btn-primary ms-2" t-if="!isBasicUser()" t-on-click="onMergeAndPay">Merge and Pay Selected</button>
+        </xpath>
+    </t>
+</templates>

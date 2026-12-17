@@ -1,0 +1,102 @@
+__manifest__.py
+{
+    'name': 'POS Keyboard Shortcut',
+    'version': '1.0',
+    'category': 'Point of Sale',
+    "author": "TCS",
+    'summary': 'Trigger POS Pay button on Enter key press',
+    'description': """
+        This module adds functionality to trigger the POS Pay button when the Enter key is pressed.
+    """,
+    'depends': ['point_of_sale'],
+    'data': [],
+    'assets': {
+        'point_of_sale._assets_pos': [
+            'pos_keyboard_shortcut/static/src/js/enter_payment.js',
+            'pos_keyboard_shortcut/static/src/xml/enter_payment.xml',
+        ],
+    },
+    'installable': True,
+    'auto_install': False,
+}
+
+static/src/js/enter_payment.js
+/** @odoo-module */
+
+import { ActionpadWidget } from "@point_of_sale/app/screens/product_screen/action_pad/action_pad";
+import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
+import { patch } from "@web/core/utils/patch";
+import { onMounted, onWillUnmount } from "@odoo/owl";
+
+// Patch ActionpadWidget to trigger Pay button on Enter
+patch(ActionpadWidget.prototype, {
+    setup() {
+        super.setup();
+
+        // Add keyboard event listener on mount
+        onMounted(() => {
+            document.addEventListener("keydown", this.handleKeyDown);
+        });
+
+        // Remove keyboard event listener on unmount
+        onWillUnmount(() => {
+            document.removeEventListener("keydown", this.handleKeyDown);
+        });
+    },
+
+    // Handle keydown event for Pay button
+    handleKeyDown(event) {
+        if (event.key === "Enter") {
+            const payButton = document.querySelector(".pay-order-button");
+            if (payButton) {
+                payButton.click();
+            }
+        }
+    },
+});
+
+// Patch PaymentScreen to trigger Validate button on Enter
+patch(PaymentScreen.prototype, {
+    setup() {
+        super.setup();
+
+        // Add keyboard event listener on mount
+        onMounted(() => {
+            document.addEventListener("keydown", this.handleKeyDown);
+        });
+
+        // Remove keyboard event listener on unmount
+        onWillUnmount(() => {
+            document.removeEventListener("keydown", this.handleKeyDown);
+        });
+    },
+
+    // Handle keydown event for Validate button
+    handleKeyDown(event) {
+        if (event.key === "Enter") {
+            const validateButton = document.querySelector(".validation, .validation-button");
+            if (validateButton) {
+                validateButton.click();
+            }
+        }
+    },
+});
+
+
+static/src/xml/enter_payment.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="point_of_sale.ActionpadWidget">
+        <t t-jquery=".pay-order-button" t-operation="replace">
+            <button class="pay validation pay-order-button btn-primary"
+                    t-attf-class="{{getMainButtonClasses()}}"
+                    t-att-class="{ 'with-more-button': props.onClickMore and ui.isSmall }"
+                    t-on-click="props.actionToTrigger ? this.props.actionToTrigger : () => pos.get_order().pay()">
+                <div class="pay-circle d-flex align-items-center justify-content-center py-2 mb-2">
+                    <i class="oi oi-chevron-right" role="img" aria-label="Pay" title="Pay" />
+                </div>
+                <t class="text-white" t-esc="props.actionName" />
+            </button>
+        </t>
+    </t>
+</templates>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Created by RetailSoftBD" credit, linked to https://retailsoftbd.com/,
+         at the bottom of every PDF. Inline styles on purpose: report CSS is
+         not guaranteed inside wkhtmltopdf header/footer documents. -->
+    <template id="rs_report_credit" name="RetailSoftBD report credit">
+        <div class="rs-report-credit"
+             style="text-align:center; font-size:8px; line-height:1.4; color:#A39497; margin-top:2px;">
+            Created by
+            <a href="https://retailsoftbd.com/" style="color:#6B5E61; text-decoration:none; font-weight:600;">RetailSoftBD</a>
+            · retailsoftbd.com
+        </div>
+    </template>
+
+    <!-- External layouts: invoices, quotations, purchase orders, delivery slips… -->
+    <template id="external_layout_standard_credit" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[contains(@t-attf-class, 'footer')]" position="inside">
+            <t t-call="rspos_theme.rs_report_credit"/>
+        </xpath>
+    </template>
+    <template id="external_layout_boxed_credit" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[contains(@t-attf-class, 'footer')]" position="inside">
+            <t t-call="rspos_theme.rs_report_credit"/>
+        </xpath>
+    </template>
+    <template id="external_layout_bold_credit" inherit_id="web.external_layout_bold">
+        <xpath expr="//div[contains(@t-attf-class, 'footer')]" position="inside">
+            <t t-call="rspos_theme.rs_report_credit"/>
+        </xpath>
+    </template>
+    <template id="external_layout_striped_credit" inherit_id="web.external_layout_striped">
+        <xpath expr="//div[contains(@t-attf-class, 'footer')]" position="inside">
+            <t t-call="rspos_theme.rs_report_credit"/>
+        </xpath>
+    </template>
+
+    <!-- Internal layout (accounting/financial reports, sales details…) has no
+         footer of its own: add one. -->
+    <template id="internal_layout_credit" inherit_id="web.internal_layout">
+        <xpath expr="//div[hasclass('article')]" position="after">
+            <div class="footer">
+                <t t-call="rspos_theme.rs_report_credit"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

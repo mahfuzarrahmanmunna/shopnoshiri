@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_label_smart_barcode" model="ir.ui.view">
+        <field name="name">product.label.layout.smart.barcode</field>
+        <field name="model">product.label.layout</field>
+        <field name="inherit_id" ref="product.product_label_layout_form"/>
+        <field name="arch" type="xml">
+            <field name="print_format" position="after">
+                <field name="smart_generate_missing"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_settings_smart_barcode" model="ir.ui.view">
+        <field name="name">res.config.settings.smart.barcode</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='stock']" position="inside">
+                <block title="Smart Barcode Generator" name="smart_barcode_settings">
+                    <setting string="Automatic barcode generation" help="Assign internal EAN-13 barcodes to newly created product variants.">
+                        <field name="smart_barcode_auto_create"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

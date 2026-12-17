@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Payment screen, big box: the amount being typed for the selected payment ("Cash received ৳ 1,234.00"),
+         under Change, so the cashier sees what was entered without looking at the summary list -->
+    <t t-inherit="point_of_sale.PaymentScreenStatus" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-status-change')]" position="after">
+            <div t-if="props.order.selected_paymentline" class="payment-status-received py-2 fs-3">
+                <span class="label pe-2"><t t-esc="props.order.selected_paymentline.payment_method.name"/> received</span>
+                <span class="amount fw-bolder text-dark" t-esc="env.utils.formatCurrency(props.order.selected_paymentline.get_amount())"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="retailsoft_pos_title_branding"
+              inherit_id="point_of_sale.index"
+              name="RetailSoft POS Title Branding"
+              priority="100">
+        <xpath expr="//title" position="replace">
+            <title>System POS</title>
+        </xpath>
+    </template>
+</odoo>

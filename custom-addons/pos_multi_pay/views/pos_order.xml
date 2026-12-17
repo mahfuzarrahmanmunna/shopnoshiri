@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1.  action that opens the wizard -->
+    <record id="action_pos_multi_pay_wizard" model="ir.actions.act_window">
+        <field name="name">Pay selected orders</field>
+        <field name="res_model">pos.multi.pay.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="binding_view_types">list</field>   <!-- only in tree view -->
+    </record>
+
+    <!-- 2.  form extensions -->
+    <record id="view_pos_order_form_multi_pay" model="ir.ui.view">
+        <field name="name">pos.order.form.multi.pay</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_fields']" position="inside">
+                <field name="is_merged" invisible="1"/>
+                <field name="merged_into_order_id" invisible="1"/>
+            </xpath>
+            <page name="extra" position="inside">
+                <group string="Merged source orders"
+                       invisible="not is_merged">
+                    <field name="merged_order_ids" nolabel="1"/>
+                </group>
+            </page>
+        </field>
+    </record>
+</odoo>

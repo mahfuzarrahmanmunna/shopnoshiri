@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shopnoshiri sign-in card. The form itself (t-out="0") is untouched,
+         so login, reset password and signup keep working. -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Shopnoshiri Login Layout">
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <div class="rs-login">
+                <div class="rs-login-card">
+                    <img class="rs-login-logo" src="/rspos_theme/static/src/img/logo_full.png"
+                         alt="Shopnoshiri" width="300" height="58"/>
+                    <div class="rs-login-title">Sign in</div>
+                    <div class="rs-login-sub">Welcome to Shopnoshiri. Sign in to continue.</div>
+                    <t t-out="0"/>
+                    <div class="rs-login-foot">
+                        <t t-if="not disable_database_manager">
+                            <a class="me-2" href="/web/database/manager">Databases</a> ·
+                        </t>
+                        © Shopnoshiri · Created by
+                        <a href="https://retailsoftbd.com/" target="_blank" rel="noopener">RetailSoftBD</a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Browser tab icon: the Shopnoshiri knot, on every page using web.layout. -->
+    <template id="layout_favicon" inherit_id="web.layout" name="Shopnoshiri Favicon">
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/rspos_theme/static/src/img/favicon.png'</attribute>
+            <attribute name="type">image/png</attribute>
+        </xpath>
+    </template>
+</odoo>

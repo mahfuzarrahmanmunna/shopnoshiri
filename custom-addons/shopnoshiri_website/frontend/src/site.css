@@ -106,6 +106,43 @@ html.sn #wrapwrap > header { position: sticky; top: 0; z-index: 1030; background
 .sn-card b { display: block; font-weight: 500; line-height: 1.4; } .sn-price { font-weight: 600; color: var(--red); }
 @media (max-width: 899px) { .sn-grid { grid-template-columns: 1fr 1fr; } }
 
+/* ---- sarees of the moment: a stairway that climbs to the right; each saree stands on a step,
+        the step edged with a red kantha running stitch ---- */
+.sn-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.sn-eyebrow::before { content: ''; width: 38px; height: 2px; background: repeating-linear-gradient(90deg, var(--red) 0 7px, transparent 7px 12px); }
+.sn-stairs { --rise: clamp(30px, 3.8vw, 66px); --tread: 3px; list-style: none; margin: 0; padding: 0 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; row-gap: clamp(44px, 4.4vw, 72px); }
+.sn-stairs li { --k: 0; position: relative; margin-top: calc((3 - var(--k)) * var(--rise)); padding: 0 clamp(8px, 1vw, 18px); border-bottom: var(--tread) solid var(--ink); }
+.sn-stairs li:nth-child(4n+2) { --k: 1; } .sn-stairs li:nth-child(4n+3) { --k: 2; } .sn-stairs li:nth-child(4n) { --k: 3; }
+/* the riser joining each step to the one below it, and the stitch along each step */
+.sn-stairs li::before { content: ''; position: absolute; left: 0; top: calc(100% - var(--tread) + 0px); width: var(--tread); height: calc(var(--rise) + var(--tread)); background: var(--ink); }
+.sn-stairs li:nth-child(4n+1)::before { display: none; }
+.sn-stairs li::after { content: ''; position: absolute; left: 0; right: 0; bottom: calc(-10px - var(--tread)); height: 2px; background: repeating-linear-gradient(90deg, var(--red) 0 10px, transparent 10px 17px); }
+.sn-pick { display: flex; flex-direction: column; padding-bottom: 20px; color: inherit !important; text-decoration: none !important; }
+.sn-pick-img { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; margin-bottom: 16px; background: var(--paper); }
+.sn-pick-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.1s var(--out); transform-origin: 60% 40%; }
+.sn-pick-img::after { content: ''; position: absolute; inset: 12px; border: 2px dashed rgba(255, 255, 255, .9); opacity: 0; transform: scale(1.04); transition: opacity .4s, transform .6s var(--out); pointer-events: none; }
+.sn-pick-no { position: absolute; z-index: 1; top: 0; left: 0; padding: 9px 13px 5px; background: var(--red); color: #fff; font: 400 clamp(17px, 1.3vw, 22px)/1 var(--serif); font-style: normal; }
+.sn-pick-cat { display: block; min-height: 1.5em; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sn-pick-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; margin-bottom: 14px; font: 400 clamp(19px, 1.45vw, 24px)/1.3 var(--serif); }
+.sn-pick-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sn-pick-price { font-size: clamp(18px, 1.35vw, 21px); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.sn-pick-go { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--red); white-space: nowrap; }
+.sn-pick-go svg { transition: transform .3s var(--out); }
+.sn-pick:is(:hover, :focus-visible) .sn-pick-img img { transform: scale(1.06); }
+.sn-pick:is(:hover, :focus-visible) .sn-pick-img::after { opacity: 1; transform: none; }
+.sn-pick:is(:hover, :focus-visible) .sn-pick-go svg { transform: translateX(4px); }
+.sn-pick:hover .sn-pick-name { color: var(--red); }
+:lang(bn) :is(.sn-eyebrow, .sn-pick-cat) { letter-spacing: 0; font-size: 15px; }
+.sn-motion .sn-stairs li { transition: transform 1s var(--out) calc(var(--i) * 110ms), opacity .8s calc(var(--i) * 110ms); }
+.sn-motion .sn-picks:not(.in) .sn-stairs li { transform: translateY(70px); opacity: 0; }
+@media (max-width: 899px) {
+  .sn-stairs { --rise: clamp(26px, 7vw, 44px); grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 64px; }
+  .sn-stairs li, .sn-stairs li:nth-child(n) { --k: 1; } .sn-stairs li:nth-child(odd) { --k: 0; }
+  .sn-stairs li { margin-top: calc((1 - var(--k)) * var(--rise)); padding: 0 8px; }
+  .sn-stairs li:nth-child(n)::before { display: block; } .sn-stairs li:nth-child(odd)::before { display: none; }
+  .sn-pick-go { font-size: 0; gap: 0; } .sn-pick-name { font-size: 18px; } .sn-pick-cat { font-size: 11px; letter-spacing: .08em; }
+}
+
 /* ================= price list ================= */
 .sn-prices { background: var(--paper); padding: clamp(64px, 8vw, 130px) var(--pad); } .sn-prices ul { list-style: none; padding: 0; margin: clamp(24px, 3vw, 48px) 0 0; border-bottom: 1px solid var(--ink); }
 .sn-prices a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 80px 130px; gap: 4px 24px; align-items: baseline; padding: 18px 0 13px; border-top: 1px solid var(--ink); color: inherit !important; text-decoration: none; transition: background .2s, color .2s, box-shadow .2s; }
@@ -192,3 +229,49 @@ html.sn .o_sortby_dropdown small { margin-right: 10px; }
 
 /* header icons */
 .sn-head :is(.sn-find, .sn-cart) { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-inline: -8px; } .sn-head .sn-cart sup { position: absolute; top: 1px; right: -1px; left: auto; margin: 0; min-width: 18px; padding: 3px 4px 1px; font-size: 11px; line-height: 14px; text-align: center; }
+
+/* ================= smooth scrolling (Lenis, homepage only) ================= */
+html.lenis, html.lenis body { height: auto; }
+.lenis-smooth { scroll-behavior: auto !important; }
+.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis-stopped { overflow: hidden; }
+
+/* ================= four steps, climbing ================= */
+.sn-steps { --rise: clamp(38px, 4.6vw, 80px); background: var(--paper); padding: clamp(64px, 8vw, 130px) var(--pad) clamp(72px, 9vw, 150px); overflow: hidden; }
+.sn-steps ol { list-style: none; margin: clamp(40px, 5vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; }
+.sn-steps li { position: relative; margin-top: calc((3 - var(--i)) * var(--rise)); padding: 22px clamp(14px, 1.8vw, 30px) 0; border-top: 2px solid var(--ink); }
+.sn-steps li + li::before { content: ''; position: absolute; left: 0; top: -2px; width: 2px; height: calc(var(--rise) + 2px); background: var(--ink); }
+.sn-step-n { display: block; font: 400 clamp(56px, 6vw, 104px)/1 var(--serif); color: var(--red); margin-bottom: 12px; }
+.sn-steps h3 { font: 400 clamp(24px, 2vw, 32px)/1.2 var(--serif) !important; margin: 0 0 8px; }
+.sn-steps p { margin: 0 0 6px; max-width: 17em; color: var(--soft); } .sn-steps .sn-step-fact { color: var(--ink); font-weight: 600; }
+.sn-motion .sn-steps li { transition: transform 1s var(--out) calc(var(--i) * 130ms), opacity .8s calc(var(--i) * 130ms); }
+.sn-motion .sn-steps:not(.in) li { transform: translateY(70px); opacity: 0; }
+@media (max-width: 899px) {
+  .sn-steps ol { grid-template-columns: 1fr; gap: 26px; }
+  .sn-steps li { margin: 0 0 0 calc(var(--i) * 7vw); padding: 18px 0 0; } .sn-steps li + li::before { display: none; }
+  .sn-step-n { float: left; margin: 0 18px 0 0; font-size: 64px; }
+}
+
+/* ================= shop by colour ================= */
+.sn-hues { padding: clamp(64px, 8vw, 130px) var(--pad); }
+.sn-hue-row { display: flex; gap: 6px; height: clamp(420px, 44vw, 660px); }
+.sn-hue { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fff !important; text-decoration: none; background: var(--hue); transition: flex-grow .75s var(--out); }
+.sn-hue:is(:hover, :focus-visible) { flex-grow: 4.2; }
+.sn-hue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.12); transition: transform 1s var(--out); }
+.sn-hue:is(:hover, :focus-visible) img { transform: none; }
+.sn-hue::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--hue); mix-blend-mode: multiply; opacity: .5; transition: opacity .5s; }
+.sn-hue:is(:hover, :focus-visible)::before { opacity: 0; }
+.sn-hue-tag { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 40px 14px 12px; background: linear-gradient(rgba(20, 5, 8, 0), rgba(20, 5, 8, .72)); }
+.sn-hue-tag i { width: 18px; height: 18px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 0 2px #fff; margin-bottom: 8px; }
+.sn-hue-tag b { font: 400 clamp(18px, 1.4vw, 24px)/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sn-hue-tag em { font-style: normal; font-size: 14px; opacity: .85; white-space: nowrap; }
+.sn-hue:focus-visible { outline: 4px solid var(--ink) !important; outline-offset: -4px !important; }
+.sn-motion .sn-hue { transition: flex-grow .75s var(--out), transform 1s var(--out) calc(var(--i) * 55ms), opacity .7s calc(var(--i) * 55ms); }
+.sn-motion .sn-hues:not(.in) .sn-hue { transform: translateY(60px); opacity: 0; }
+@media (max-width: 899px) {
+  .sn-hue-row { height: auto; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) 10px; scrollbar-width: none; }
+  .sn-hue { flex: 0 0 40vw; height: 68vw; scroll-snap-align: start; } .sn-hue:is(:hover, :focus-visible) { flex-grow: 0; }
+}
+
+/* ================= footer credit ================= */
+.sn-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.sn-dev a { color: #fff !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .sn-dev a:hover { text-decoration-thickness: 2px; }

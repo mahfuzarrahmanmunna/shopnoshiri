@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- POS error popups: titled "System Error". What the popup was about (e.g. "Missing Customer")
+         moves to the first line of the message, unless it is only the generic default title. -->
+    <t t-inherit="point_of_sale.ErrorPopup" t-inherit-mode="extension">
+        <xpath expr="//h4" position="replace">
+            <h4 class="modal-title title">System Error</h4>
+        </xpath>
+        <xpath expr="//main/t[@t-esc='props.body']" position="before">
+            <div t-if="props.title and props.title.toString() !== this.constructor.defaultProps.title.toString()"
+                 class="fw-bold mb-2" t-esc="props.title"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="point_of_sale.ErrorTracebackPopup" t-inherit-mode="extension">
+        <xpath expr="//h4" position="replace">
+            <h4 class="modal-title title">System Error</h4>
+        </xpath>
+        <xpath expr="//main/t[@t-esc='props.body']" position="before">
+            <div t-if="props.title and props.title.toString() !== this.constructor.defaultProps.title.toString()"
+                 class="fw-bold mb-2" t-esc="props.title"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="point_of_sale.OfflineErrorPopup" t-inherit-mode="extension">
+        <xpath expr="//h4" position="replace">
+            <h4 class="modal-title title">System Error</h4>
+        </xpath>
+        <xpath expr="//main/t[@t-esc=' props.body']" position="before">
+            <div class="fw-bold mb-2" t-esc="props.title"/>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_daily_business_report" model="ir.ui.view">
+        <field name="name">retailsoft.daily.business.report.form</field>
+        <field name="model">retailsoft.daily.business.report</field>
+        <field name="arch" type="xml">
+            <form string="Daily Business Report">
+                <sheet>
+                    <group>
+                        <field name="date_from" />
+                        <field name="date_to" />
+                        <field name="excluded_product_ids" widget="many2many_tags" options="{'no_create': True}" />
+                    </group>
+                    <button name="action_generate" type="object" string="Generate Report" class="oe_highlight" />
+                    <button name="action_export_excel" type="object" string="Export Excel" class="btn-secondary" /><button name="action_print_pdf" type="object" string="Print / PDF" class="btn-secondary" /><field name="result" nolabel="1" readonly="1" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daily_business_report" model="ir.actions.act_window">
+        <field name="name">Daily Business Report</field>
+        <field name="res_model">retailsoft.daily.business.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_daily_business_report" name="Daily Business Report" parent="point_of_sale.menu_point_rep" action="action_daily_business_report" groups="account.group_account_manager" sequence="90" />
+</odoo>

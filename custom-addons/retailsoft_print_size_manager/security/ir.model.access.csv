@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rs_label_wizard,rs.label.print.wizard,model_rs_label_print_wizard,base.group_user,1,1,1,1
+
+access_rs_pdf_wizard,rs.pdf.print.wizard,model_rs_pdf_print_wizard,base.group_system,1,1,1,1
+
+access_rs_global_print_settings,rs.global.print.settings,model_rs_global_print_settings,base.group_system,1,1,1,1

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- counter screen logo: Odoo's own logo file is replaced by the shop's (see compose.yaml), and the
+         installed theme (rspos_theme) puts its wordmark there, so nothing to change here -->
+
+    <!-- receipt: no "Powered by" line -->
+    <t t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt-order-data')]/p" position="replace"/>
+    </t>
+
+    <!-- customer screen: no "Powered by" logo -->
+    <t t-inherit="point_of_sale.CustomerFacingDisplayOrder" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-odoo_logo_container')]" position="replace"/>
+    </t>
+</templates>

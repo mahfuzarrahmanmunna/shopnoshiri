@@ -37,6 +37,10 @@ whole();
 const shop = $('#wrap');
 if (shop && $('.oe_currency_value', shop)) new MutationObserver(whole).observe(shop, { childList: true, subtree: true, characterData: true });
 
+/* ---------- homepage: smooth scrolling, loaded only here and not in the editor */
+const page = $('.sn-home');
+if (page && root.classList.contains('sn-free')) import('./home.js').then(({ home }) => home(page));
+
 /* ---------- the waving cloth, loaded as it comes near */
 const anchal = $('.sn-close');
 if (anchal && root.classList.contains('sn-free') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

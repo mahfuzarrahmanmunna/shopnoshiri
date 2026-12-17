@@ -1,0 +1,8 @@
+<odoo>
+  <record id="view_rs_pdf_print_wizard" model="ir.ui.view">
+    <field name="name">rs.pdf.print.wizard.form</field><field name="model">rs.pdf.print.wizard</field>
+    <field name="arch" type="xml"><form string="PDF Print Settings"><group><field name="report_id" force_save="1" readonly="original_action" domain="[('report_type','=','qweb-pdf')]"/><field name="original_action" invisible="1" force_save="1"/><field name="preset"/><field name="orientation"/></group><group string="Dimensions (mm)"><field name="page_width"/><field name="page_height"/><field name="dpi"/></group><group string="Margins (mm)"><field name="margin_top"/><field name="margin_bottom"/><field name="margin_left"/><field name="margin_right"/></group><group></group><footer><button name="action_print" type="object" string="Generate PDF" class="btn-primary" invisible="not original_action"/><button name="action_save_configuration" type="object" string="Save Configuration" class="btn-primary" invisible="original_action"/><button string="Cancel" special="cancel"/></footer></form></field>
+  </record>
+<record id="action_pdf_configuration" model="ir.actions.act_window"><field name="name">PDF Report Sizes (including POS)</field><field name="res_model">rs.pdf.print.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+<menuitem id="menu_pdf_configuration" name="PDF Report Sizes (including POS)" parent="menu_print_size_root" action="action_pdf_configuration" groups="base.group_system"/>
+</odoo>
